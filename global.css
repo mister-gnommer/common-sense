@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+@import 'uniwind';
+
+@theme {
+  --color-dashboard: #1a1d1f;
+  --color-plate: #30353a;
+  --color-plate-edge: #454b50;
+  --color-glass: #15191b;
+  --color-stencil: #ece9df;
+  --color-stencil-dim: #b4b9bd;
+  --color-caution: #ffb020;
+  --font-display: 'B612-Bold';
+  --font-label: 'B612-Regular';
+  --font-instrument: 'B612Mono-Regular';
+}

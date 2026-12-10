@@ -1,0 +1,35 @@
+import '../../global.css';
+
+import { i18n } from '@lingui/core';
+import { I18nProvider } from '@lingui/react';
+import { useFonts } from 'expo-font';
+import { getLocales } from 'expo-localization';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { View } from 'react-native';
+
+import { selectDashboardLocale } from '../i18n/dashboard-locale';
+import { messages as english } from '../locales/en/messages';
+import { messages as polish } from '../locales/pl/messages';
+
+const locale = selectDashboardLocale(getLocales());
+i18n.loadAndActivate({ locale, messages: locale === 'pl' ? polish : english });
+
+export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    'B612-Bold': require('../../docs/common-sense-design/fonts/B612-Bold.ttf'),
+    'B612-Regular': require('../../docs/common-sense-design/fonts/B612-Regular.ttf'),
+    'B612Mono-Regular': require('../../docs/common-sense-design/fonts/B612Mono-Regular.ttf'),
+  });
+
+  if (!fontsLoaded && !fontError) {
+    return <View className="flex-1 bg-dashboard" />;
+  }
+
+  return (
+    <I18nProvider i18n={i18n}>
+      <StatusBar style="light" />
+      <Stack screenOptions={{ headerShown: false }} />
+    </I18nProvider>
+  );
+}

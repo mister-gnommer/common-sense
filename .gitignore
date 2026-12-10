@@ -1,2 +1,7 @@
 .env
 .*.kate-swp
+node_modules/
+.expo/
+dist/
+expo-env.d.ts
+/src/locales/*/messages.ts

@@ -1,0 +1,52 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-10 22:09+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: pl\n"
+
+#: src/components/coming-soon-panel.tsx:14
+msgid "{instrumentName}, coming soon"
+msgstr "{instrumentName}, wkrotce"
+
+#: src/dashboard/instruments.ts:6
+msgid "Acceleration"
+msgstr "Przyspieszenie"
+
+#: src/dashboard/instruments.ts:8
+msgid "Barometer"
+msgstr "Barometr"
+
+#: src/components/coming-soon-panel.tsx:25
+msgid "Coming soon"
+msgstr "Wkrotce"
+
+#: src/dashboard/instruments.ts:9
+msgid "Gravity"
+msgstr "Grawitacja"
+
+#: src/dashboard/instruments.ts:4
+msgid "Level"
+msgstr "Poziomica"
+
+#: src/dashboard/instruments.ts:7
+msgid "Light"
+msgstr "Swiatlo"
+
+#: src/dashboard/instruments.ts:10
+msgid "Magnetic"
+msgstr "Pole magnetyczne"
+
+#: src/dashboard/instruments.ts:11
+msgid "NFC"
+msgstr "NFC"
+
+#: src/dashboard/instruments.ts:5
+msgid "Speed"
+msgstr "Predkosc"
+
+#: src/dashboard/instruments.ts:12
+msgid "Temperature"
+msgstr "Temperatura"
