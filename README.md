@@ -81,4 +81,19 @@ Take a peek at the temperature inside your phone. If it's doubling as a hand war
 
 ### stack
 
-- React Native with Expo
+- React Native with Expo and Expo Router
+- Uniwind
+- EAS Build
+- Maestro
+- Zustand with MMKV
+- Lingui
+
+### plan
+
+The first milestone is a working Level tool with zeroing, saved calibrations, and tests, following the [design handoff](docs/common-sense-design/README.md).
+
+Planned OpenSpec changes
+
+1. `scaffold-mobile-app` — Set up React Native, Expo Router, Uniwind, and Lingui. Done when an EAS preview build opens the dashboard shell on a phone.
+2. `add-level-panel` — Add the dashboard tile and detail screen, show live tilt, and handle unavailable sensor data. Check readings on a real phone and use Maestro to verify the navigation flow.
+3. `save-level-calibrations` — Let users set, save, and recall a zero point. Add Zustand and MMKV here, and verify with Maestro that a saved calibration can be recalled after relaunch.
