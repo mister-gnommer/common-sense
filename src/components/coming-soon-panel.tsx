@@ -1,18 +1,18 @@
 import { useLingui } from '@lingui/react/macro';
 import { Text, View } from 'react-native';
 
-import type { Instrument } from '../dashboard/instruments';
+import { type InstrumentCode, instrumentNames } from '../dashboard/instruments';
 
 /** Groups the instrument name and status into one announcement for screen readers. */
-export function ComingSoonPanel({ code, name }: Instrument) {
+export function ComingSoonPanel({ code }: { code: InstrumentCode }) {
   const { i18n, t } = useLingui();
-  const instrumentName = i18n._(name);
+  const instrumentName = i18n._(instrumentNames[code]);
 
   return (
     <View
       accessible
       accessibilityLabel={t`${instrumentName}, coming soon`}
-      className="min-w-0 flex-1 justify-between gap-4 rounded-xl border border-plate-edge bg-plate p-3"
+      className="flex-1 justify-between gap-4 rounded-xl border border-plate-edge bg-plate p-3"
     >
       <View className="gap-1">
         <Text className="font-instrument text-xl tracking-[2px] text-stencil">{code}</Text>

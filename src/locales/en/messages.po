@@ -11,11 +11,11 @@ msgstr ""
 msgid "{instrumentName}, coming soon"
 msgstr "{instrumentName}, coming soon"
 
-#: src/dashboard/instruments.ts:13
+#: src/dashboard/instruments.ts:6
 msgid "Acceleration"
 msgstr "Acceleration"
 
-#: src/dashboard/instruments.ts:20
+#: src/dashboard/instruments.ts:8
 msgid "Barometer"
 msgstr "Barometer"
 
@@ -23,30 +23,30 @@ msgstr "Barometer"
 msgid "Coming soon"
 msgstr "Coming soon"
 
-#: src/dashboard/instruments.ts:17
+#: src/dashboard/instruments.ts:9
 msgid "Gravity"
 msgstr "Gravity"
 
-#: src/dashboard/instruments.ts:10
+#: src/dashboard/instruments.ts:4
 msgid "Level"
 msgstr "Level"
 
-#: src/dashboard/instruments.ts:16
+#: src/dashboard/instruments.ts:7
 msgid "Light"
 msgstr "Light"
 
-#: src/dashboard/instruments.ts:24
+#: src/dashboard/instruments.ts:10
 msgid "Magnetic"
 msgstr "Magnetic"
 
-#: src/dashboard/instruments.ts:25
+#: src/dashboard/instruments.ts:11
 msgid "NFC"
 msgstr "NFC"
 
-#: src/dashboard/instruments.ts:12
+#: src/dashboard/instruments.ts:5
 msgid "Speed"
 msgstr "Speed"
 
-#: src/dashboard/instruments.ts:21
+#: src/dashboard/instruments.ts:12
 msgid "Temperature"
 msgstr "Temperature"
