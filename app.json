@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Common Sense",
+    "slug": "common-sense",
+    "version": "0.1.0",
+    "plugins": ["expo-router"]
+  }
+}

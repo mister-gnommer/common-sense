@@ -88,6 +88,19 @@ Take a peek at the temperature inside your phone. If it's doubling as a hand war
 - Zustand with MMKV
 - Lingui
 
+### local development
+
+Use Node.js 24 LTS (24.3 or later). Install dependencies, then run Expo and scan the QR code with a compatible Expo Go app on a phone on the same network.
+
+```sh
+npm ci
+npm start
+```
+
+Run the local checks with `npm test`, `npm run lint`, `npm run typecheck`, and `npm run i18n:check`.
+
+When editing translations, run `npm run i18n:extract`, update the `.po` catalogs, and run `npm run i18n:check` to check sync and Polish coverage. `npm run i18n:compile` generates the bundled catalogs. Start, lint, and typecheck run this step automatically.
+
 ### Polish copy
 
 Polish translations use plain Latin letters in place of diacritics (for example, `ą` → `a`, `ć` → `c`, `ł` → `l`, `ó` → `o`). This keeps the cockpit typography consistent with the bundled B612 fonts, which lack several Polish glyphs.

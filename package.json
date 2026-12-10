@@ -1,0 +1,50 @@
+{
+  "name": "common-sense",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "prestart": "npm run i18n:compile",
+    "start": "expo start",
+    "prelint": "npm run i18n:compile",
+    "lint": "eslint . --max-warnings=0",
+    "pretypecheck": "npm run i18n:compile",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "i18n:extract": "lingui extract",
+    "i18n:compile": "lingui compile --typescript",
+    "i18n:check": "lingui check sync && lingui check missing --locale pl --mode catalog"
+  },
+  "dependencies": {
+    "@lingui/core": "6.12.0",
+    "@lingui/react": "6.12.0",
+    "expo": "58.1.2",
+    "expo-constants": "58.0.16",
+    "expo-font": "58.0.12",
+    "expo-linking": "58.0.17",
+    "expo-localization": "58.0.5",
+    "expo-router": "58.0.35",
+    "expo-status-bar": "58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "5.11.1",
+    "react-native-screens": "4.31.0",
+    "tailwindcss": "4.3.5",
+    "uniwind": "1.14.1"
+  },
+  "devDependencies": {
+    "@lingui/babel-plugin-lingui-macro": "6.12.0",
+    "@lingui/cli": "6.12.0",
+    "@types/react": "19.3.0",
+    "babel-preset-expo": "58.0.29",
+    "eslint": "9.39.5",
+    "eslint-config-expo": "58.0.4",
+    "react-dom": "19.3.0",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.12"
+    }
+  }
+}
