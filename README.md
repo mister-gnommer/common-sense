@@ -88,12 +88,16 @@ Take a peek at the temperature inside your phone. If it's doubling as a hand war
 - Zustand with MMKV
 - Lingui
 
+### Polish copy
+
+Polish translations use plain Latin letters in place of diacritics (for example, `ą` → `a`, `ć` → `c`, `ł` → `l`, `ó` → `o`). This keeps the cockpit typography consistent with the bundled B612 fonts, which lack several Polish glyphs.
+
 ### plan
 
-The first milestone is a working Level tool with zeroing, saved calibrations, and tests, following the [design handoff](docs/common-sense-design/README.md).
+The first milestone is a working Level tool with zeroing, saved calibrations, and tests. The [design handoff](docs/common-sense-design/README.md) is a starting point for the visual style.
 
 Planned OpenSpec changes
 
-1. `scaffold-mobile-app` — Set up React Native, Expo Router, Uniwind, and Lingui. Done when an EAS preview build opens the dashboard shell on a phone.
+1. `scaffold-mobile-app` — Set up React Native, Expo Router, Uniwind, and Lingui. Done when the dashboard shell opens in portrait on a physical phone, using Expo Go or another native run method.
 2. `add-level-panel` — Add the dashboard tile and detail screen, show live tilt, and handle unavailable sensor data. Check readings on a real phone and use Maestro to verify the navigation flow.
 3. `save-level-calibrations` — Let users set, save, and recall a zero point. Add Zustand and MMKV here, and verify with Maestro that a saved calibration can be recalled after relaunch.

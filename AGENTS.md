@@ -2,9 +2,11 @@
 
 ## Scope and design
 
-- Follow the active milestone in [README.md](README.md) and the [design handoff](docs/common-sense-design/README.md).
+- Follow the active milestone in [README.md](README.md) and the active OpenSpec change.
+- Use the [design handoff](docs/common-sense-design/README.md) as initial visual guidance, especially for colors and typography.
 - Keep sensor features offline and ad-free. Store preferences and saved calibrations on-device with Zustand and MMKV.
-- Use the handoff's visual tokens and check whether each sensor is available on the device.
+- Write Polish translations without diacritics. See [Polish copy](README.md#polish-copy).
+- Check whether each sensor is available on the device before reading it.
 
 ## Mobile development
 
