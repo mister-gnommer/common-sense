@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import 'uniwind';
+
+/*
+ * Common Sense — cockpit panel tokens.
+ * Font names must match the .ttf file names (see /fonts and the expo-font setup in README).
+ */
+@theme {
+  /* Surfaces */
+  --color-bezel: #111315;        /* outermost background */
+  --color-panel: #1a1d1f;        /* screen background behind plates */
+  --color-plate: #30353a;        /* screwed metal plate, mid tone */
+  --color-plate-hi: #454b50;     /* plate gradient, top-left */
+  --color-plate-lo: #272b2f;     /* plate gradient, bottom-right */
+  --color-glass: #0a0c0d;        /* recessed instrument glass */
+  --color-dial: #111517;         /* dial face inside glass */
+  --color-tape: #151a1c;         /* speed tape / bar gauge track */
+  --color-scope: #0c1312;        /* level scope face */
+  --color-vial: #0f1d14;         /* bubble vial fill */
+  --color-vial-edge: #2c4a36;    /* bubble vial outline */
+  --color-vial-mark: #6b7a70;    /* vial centre marks */
+  --color-screw-hi: #b3babf;
+  --color-screw: #5a6166;
+  --color-screw-lo: #2a2e31;
+  --color-button-hi: #3c4146;    /* header buttons (COF, HOM, DEG) */
+  --color-button-lo: #24282b;
+  --color-key-hi: #22272a;       /* korry push buttons (ZERO, CLR, M1–M3) */
+  --color-key-lo: #141719;
+  --color-lamp-off-bg: #0f1213;
+
+  /* Text */
+  --color-stencil: #ece9df;      /* labels, secondary values */
+  --color-stencil-dim: #b4b9bd;  /* units, captions */
+  --color-muted: #9aa0a5;        /* header subline, footer */
+  --color-lamp-off: #8a9196;     /* unlit annunciator legend */
+
+  /* Signal colours (cockpit conventions) */
+  --color-reading: #5df08a;      /* live primary readout */
+  --color-reference: #4fd1e8;    /* references, selected, standby */
+  --color-caution: #ffb020;      /* peak hold, caution zone, COF */
+  --color-warning: #ff5a4f;      /* warning zone; also night-mode readout */
+  --color-trend: #e05ad8;        /* trend vectors */
+  --color-placard: #ece9df;      /* INOP sticker paper */
+  --color-placard-ink: #8f1d1d;  /* INOP sticker text */
+
+  /* Type — single font per family, no fallbacks in RN */
+  --font-sans: 'B612-Regular';
+  --font-sans-bold: 'B612-Bold';
+  --font-mono: 'B612Mono-Regular';
+  --font-mono-bold: 'B612Mono-Bold';
+
+  --text-unit: 9px;              /* units, captions, lamp legends */
+  --text-label: 11px;            /* stencil labels: LVL, SPD… */
+  --text-key: 13px;              /* korry button legends */
+  --text-title: 17px;            /* COMMON SENSE */
+  --text-readout: 20px;          /* small-panel and LVL readouts */
+  --text-readout-lg: 24px;       /* GRV, TMP big numbers */
+
+  /* RN letterSpacing is in px, not em */
+  --tracking-label: 2.2px;       /* 11px × 0.2em */
+  --tracking-unit: 1.1px;        /* 9px × 0.12em */
+  --tracking-title: 2.7px;       /* 17px × 0.16em */
+
+  /* Radii */
+  --radius-plate: 10px;
+  --radius-button: 8px;
+  --radius-glass: 6px;
+  --radius-key: 6px;
+}

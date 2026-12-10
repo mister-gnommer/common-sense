@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Common Sense · Level</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&amp;family=B612+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#111315}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.pl{position:relative;box-sizing:border-box;border-radius:10px;background:linear-gradient(160deg,#454b50,#30353a 50%,#272b2f);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.7)}
+.s{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b3babf,#5a6166 55%,#2a2e31);box-shadow:0 1px 1px rgba(0,0,0,.8)}
+.s::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1.4px;background:#1b1e20}
+.tl{top:6px;left:6px}.tr{top:6px;right:6px}.bl{bottom:6px;left:6px}.br{bottom:6px;right:6px}
+.lb{font:700 11px/1 'B612',sans-serif;letter-spacing:.2em;color:#ece9df}
+.un{font:400 9px/1 'B612 Mono',monospace;letter-spacing:.12em;color:#b4b9bd}
+.gl{box-sizing:border-box;background:#0a0c0d;border-radius:6px;box-shadow:inset 0 2px 7px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.06)}
+.mo{font-family:'B612 Mono',monospace}
+.kb{flex:1;height:58px;padding:0;border:0;border-radius:6px;cursor:pointer;background:linear-gradient(180deg,#22272a,#141719);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px #050607,0 3px 4px rgba(0,0,0,.7);display:flex;flex-direction:column;align-items:stretch;overflow:hidden;font-family:'B612',sans-serif}
+.kb:active{transform:translateY(1px)}
+.sw{transform-origin:140px 140px;animation:sw 4s linear infinite}
+@keyframes sw{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sw{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #1a1d1f; font-family: 'B612', sans-serif; color: #ece9df">
+
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px; flex: none">
+<a href="Main.dc.html" aria-label="Back to home" style="display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 12px 0 8px; box-sizing: border-box; border-radius: 8px; background: linear-gradient(180deg, #3c4146, #24282b); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 4px rgba(0,0,0,.7); font: 700 11px/1 'B612', sans-serif; letter-spacing: .18em">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ece9df" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span>HOM</span></a>
+<h1 style="margin: 0; font: 700 15px/1 'B612', sans-serif; letter-spacing: .2em">LVL</h1>
+<button onClick="{{toggleUnit}}" aria-label="Switch units" style="height: 44px; min-width: 64px; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer; background: linear-gradient(180deg, #3c4146, #24282b); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 4px rgba(0,0,0,.7); color: #4fd1e8; font: 700 11px/1 'B612 Mono', monospace; letter-spacing: .16em">{{unitLabel}}</button>
+</header>
+
+<div class="pl" style="flex: none; display: flex; flex-direction: column; padding: 16px 18px">
+<i class="s tl" style="transform: rotate(20deg)"></i><i class="s tr" style="transform: rotate(-35deg)"></i><i class="s bl" style="transform: rotate(70deg)"></i><i class="s br" style="transform: rotate(5deg)"></i>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px"><span class="lb">SCOPE</span><span class="un" style="color: #4fd1e8">REF ◆ {{refLabel}}</span></div>
+<div class="gl" style="display: flex; flex-direction: column; gap: 10px; padding: 10px">
+<div style="display: flex; gap: 12px">
+<svg width="280" height="280" viewBox="0 0 280 280" role="img" aria-label="Level scope with bubble position" style="flex: none" font-family="'B612 Mono', monospace">
+<circle cx="140" cy="140" r="138" fill="#0c1312"></circle>
+<g fill="none" stroke="{{rd}}"><circle cx="140" cy="140" r="130" stroke-opacity=".7"></circle><circle cx="140" cy="140" r="120" stroke-opacity=".3"></circle><circle cx="140" cy="140" r="80" stroke-opacity=".3"></circle><circle cx="140" cy="140" r="40" stroke-opacity=".3"></circle><path d="M10 140H270M140 10V270" stroke-opacity=".18"></path>
+<path d="M270.0 140.0L260.0 140.0M265.6 173.6L260.7 172.4M252.6 205.0L248.3 202.5M231.9 231.9L224.9 224.9M205.0 252.6L202.5 248.3M173.6 265.6L172.4 260.7M140.0 270.0L140.0 260.0M106.4 265.6L107.6 260.7M75.0 252.6L77.5 248.3M48.1 231.9L55.1 224.9M27.4 205.0L31.7 202.5M14.4 173.6L19.3 172.4M10.0 140.0L20.0 140.0M14.4 106.4L19.3 107.6M27.4 75.0L31.7 77.5M48.1 48.1L55.1 55.1M75.0 27.4L77.5 31.7M106.4 14.4L107.6 19.3M140.0 10.0L140.0 20.0M173.6 14.4L172.4 19.3M205.0 27.4L202.5 31.7M231.9 48.1L224.9 55.1M252.6 75.0L248.3 77.5M265.6 106.4L260.7 107.6" stroke-opacity=".8" stroke-width="1.4"></path></g>
+<g fill="{{rd}}" fill-opacity=".75" font-size="9"><text x="183" y="136">1°</text><text x="223" y="136">2°</text><text x="263" y="136" text-anchor="end">3°</text></g>
+<g class="sw"><path d="M140 140L140 10A130 130 0 0 1 239.6 56.4Z" fill="{{rd}}" fill-opacity=".12"></path><path d="M140 140L239.6 56.4" stroke="{{rd}}" stroke-opacity=".8" stroke-width="1.2"></path></g>
+<path d="M128 140H152M140 128V152" stroke="#4fd1e8" stroke-width="2"></path>
+<circle cx="{{bx}}" cy="{{by}}" r="16" fill="{{rd}}" fill-opacity=".18"></circle><circle cx="{{bx}}" cy="{{by}}" r="8" fill="{{rd}}"></circle>
+</svg>
+<div style="position: relative; width: 18px; flex: none; border-radius: 9px; background: #0f1d14; box-shadow: inset 0 0 0 1px #2c4a36, inset 3px 0 4px rgba(0,0,0,.6)">
+<span style="position: absolute; top: 44%; left: 2px; right: 2px; height: 1px; background: #6b7a70"></span><span style="position: absolute; top: 56%; left: 2px; right: 2px; height: 1px; background: #6b7a70"></span>
+<span style="position: absolute; top: {{vy}}%; left: 3px; width: 12px; height: 30px; margin-top: -15px; border-radius: 7px; background: {{rd}}; opacity: .85; box-shadow: 0 0 8px {{rd}}"></span>
+</div>
+</div>
+<div style="position: relative; width: 280px; height: 18px; border-radius: 9px; background: #0f1d14; box-shadow: inset 0 0 0 1px #2c4a36, inset 0 3px 4px rgba(0,0,0,.6)">
+<span style="position: absolute; left: 44%; top: 2px; bottom: 2px; width: 1px; background: #6b7a70"></span><span style="position: absolute; left: 56%; top: 2px; bottom: 2px; width: 1px; background: #6b7a70"></span>
+<span style="position: absolute; left: {{hx}}%; top: 3px; width: 30px; height: 12px; margin-left: -15px; border-radius: 7px; background: {{rd}}; opacity: .85; box-shadow: 0 0 8px {{rd}}"></span>
+</div>
+</div>
+</div>
+
+<div class="pl" style="flex: none; padding: 12px 18px">
+<i class="s tl" style="transform: rotate(-10deg)"></i><i class="s tr" style="transform: rotate(45deg)"></i><i class="s bl" style="transform: rotate(15deg)"></i><i class="s br" style="transform: rotate(-60deg)"></i>
+<div class="gl" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 0">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="un">ROLL</span><span class="mo" style="font-size: 20px; font-weight: 700; color: {{rd}}">{{roll}}</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; border-left: 1px solid #22272a; border-right: 1px solid #22272a"><span class="un">PTCH</span><span class="mo" style="font-size: 20px; font-weight: 700; color: {{rd}}">{{pitch}}</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="un">TILT</span><span class="mo" style="font-size: 20px; font-weight: 700; color: #ece9df">{{tilt}}</span></div>
+</div>
+</div>
+
+<div class="pl" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px">
+<i class="s tl" style="transform: rotate(80deg)"></i><i class="s tr" style="transform: rotate(10deg)"></i><i class="s bl" style="transform: rotate(-25deg)"></i><i class="s br" style="transform: rotate(40deg)"></i>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px"><span class="lb">REF</span><span class="un">TAP M · RECALL</span></div>
+<div style="display: flex; gap: 10px">
+<button class="kb" onClick="{{setZero}}" style="flex: 2"><span style="flex: 1; display: flex; align-items: center; justify-content: center; color: #ece9df; font-size: 13px; font-weight: 700; letter-spacing: .2em">ZERO</span><span style="height: 18px; display: flex; align-items: center; justify-content: center; font: 700 9px/1 'B612 Mono', monospace; letter-spacing: .2em; {{zeroLamp}}">SET</span></button>
+<button class="kb" onClick="{{clearRef}}"><span style="flex: 1; display: flex; align-items: center; justify-content: center; color: #ece9df; font-size: 13px; font-weight: 700; letter-spacing: .2em">CLR</span><span style="height: 18px; display: flex; align-items: center; justify-content: center; font: 700 9px/1 'B612 Mono', monospace; letter-spacing: .2em; {{facLamp}}">DEF</span></button>
+</div>
+<div style="display: flex; gap: 10px">
+<sc-for list="{{mems}}" as="m" hint-placeholder-count="3">
+<button class="kb" onClick="{{m.pick}}" aria-label="Recall memory {{m.id}}"><span style="flex: 1; display: flex; align-items: center; justify-content: center; color: #ece9df; font-size: 13px; font-weight: 700; letter-spacing: .2em">{{m.id}}</span><span style="height: 18px; display: flex; align-items: center; justify-content: center; font: 700 9px/1 'B612 Mono', monospace; letter-spacing: .1em; {{m.lamp}}">{{m.val}}</span></button>
+</sc-for>
+</div>
+<p style="margin: auto 0 0; font: 400 9px/1.5 'B612 Mono', monospace; letter-spacing: .1em; color: #b4b9bd">ZERO stores current attitude as reference. Hold M to save it to a slot.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"readout":{"editor":"color","default":"#5df08a","options":["#5df08a","#4fd1e8","#ece9df","#ff5a4f"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ref: 'DEF', unit: 'deg', usr: null }; }
+  renderVals() {
+    const rd = this.props.readout ?? '#5df08a';
+    const raw = { r: 0.4, p: -1.2 };
+    const refs = { DEF: { r: 0, p: 0 }, M1: { r: -0.6, p: 0.3 }, M2: { r: 2.1, p: 0 }, M3: { r: -1.5, p: 0.8 }, USR: this.state.usr || raw };
+    const ref = refs[this.state.ref];
+    const r = raw.r - ref.r, p = raw.p - ref.p, t = Math.sqrt(r * r + p * p);
+    const pct = this.state.unit === 'pct';
+    const f = (v, s) => { const x = pct ? Math.tan(v * Math.PI / 180) * 100 : v; const a = Math.abs(x).toFixed(1); return (s ? (x < -0.05 ? '−' : '+') : '') + a + (pct ? '%' : '°'); };
+    const cl = (v, m) => Math.max(-m, Math.min(m, v));
+    const on = 'background: rgba(79,209,232,.16); color: #4fd1e8; text-shadow: 0 0 6px rgba(79,209,232,.8)';
+    const off = 'background: #0f1213; color: #8a9196';
+    const memVal = (k) => { const v = refs[k]; return (v.r >= 0 ? '+' : '−') + Math.abs(v.r).toFixed(1) + '/' + (v.p >= 0 ? '+' : '−') + Math.abs(v.p).toFixed(1); };
+    return {
+      rd, roll: f(r, true), pitch: f(p, true), tilt: f(t, false),
+      bx: 140 + cl(r, 3.1) * 40, by: 140 - cl(p, 3.1) * 40,
+      hx: 50 + cl(r * 10, 42), vy: 50 - cl(p * 10, 42),
+      refLabel: this.state.ref, unitLabel: pct ? '% PCT' : '° DEG',
+      zeroLamp: this.state.ref === 'USR' ? on : off, facLamp: this.state.ref === 'DEF' ? on : off,
+      toggleUnit: () => this.setState({ unit: pct ? 'deg' : 'pct' }),
+      setZero: () => this.setState({ ref: 'USR', usr: raw }),
+      clearRef: () => this.setState({ ref: 'DEF' }),
+      mems: ['M1', 'M2', 'M3'].map((k) => ({ id: k, val: memVal(k), lamp: this.state.ref === k ? on : off, pick: () => this.setState({ ref: k }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

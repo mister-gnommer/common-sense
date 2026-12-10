@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Common Sense · Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&amp;family=B612+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#111315}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.pl{position:relative;box-sizing:border-box;border-radius:10px;background:linear-gradient(160deg,#454b50,#30353a 50%,#272b2f);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.7)}
+.s{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b3babf,#5a6166 55%,#2a2e31);box-shadow:0 1px 1px rgba(0,0,0,.8)}
+.s::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1.4px;background:#1b1e20}
+.tl{top:6px;left:6px}.tr{top:6px;right:6px}.bl{bottom:6px;left:6px}.br{bottom:6px;right:6px}
+.lb{font:700 11px/1 'B612',sans-serif;letter-spacing:.2em;color:#ece9df}
+.un{font:400 9px/1 'B612 Mono',monospace;letter-spacing:.12em;color:#b4b9bd}
+.gl{box-sizing:border-box;background:#0a0c0d;border-radius:6px;box-shadow:inset 0 2px 7px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.06)}
+.mo{font-family:'B612 Mono',monospace}
+.sw{transform-origin:60px 60px;animation:sw 4s linear infinite}
+@keyframes sw{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sw{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #1a1d1f; font-family: 'B612', sans-serif; color: #ece9df">
+
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 4px; flex: none">
+<div>
+<h1 style="margin: 0; font: 700 17px/1 'B612', sans-serif; letter-spacing: .16em">COMMON SENSE</h1>
+<p style="margin: 6px 0 0; font: 400 9px/1 'B612 Mono', monospace; letter-spacing: .16em; color: #9aa0a5">SENSOR PANEL · v0.1</p>
+</div>
+<a href="https://buymeacoffee.com/mister.gnommer" aria-label="Buy me a coffee" style="display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px; box-sizing: border-box; border-radius: 8px; background: linear-gradient(180deg, #3c4146, #24282b); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 4px rgba(0,0,0,.7); color: #ffb020; font: 700 12px/1 'B612', sans-serif; letter-spacing: .18em">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"></path><path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2"></path><path d="M8 3v3M12 3v3"></path></svg>COF</a>
+</header>
+
+<a href="Level.dc.html" class="pl" aria-label="Level, tap for zero and memory" style="display: flex; flex-direction: column; height: 196px; flex: none; padding: 16px 18px">
+<i class="s tl" style="transform: rotate(20deg)"></i><i class="s tr" style="transform: rotate(-35deg)"></i><i class="s bl" style="transform: rotate(70deg)"></i><i class="s br" style="transform: rotate(5deg)"></i>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px"><span class="lb">LVL</span><span class="un">TAP ▸ ZERO · MEM</span></div>
+<div class="gl" style="flex: 1; min-height: 0; display: flex; gap: 12px; padding: 10px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: baseline">
+<span class="un">ROLL</span><span class="mo" style="font-size: 20px; font-weight: 700; color: {{rd}}">+0.4°</span>
+<span class="un">PTCH</span><span class="mo" style="font-size: 20px; font-weight: 700; color: {{rd}}">−1.2°</span>
+</div>
+<span class="mo" style="font-size: 9px; letter-spacing: .14em; color: #4fd1e8">REF ◆ DEF</span>
+<div style="position: relative; height: 16px; border-radius: 8px; background: #0f1d14; box-shadow: inset 0 0 0 1px #2c4a36, inset 0 3px 4px rgba(0,0,0,.6)">
+<span style="position: absolute; left: 42%; top: 2px; bottom: 2px; width: 1px; background: #6b7a70"></span><span style="position: absolute; left: 58%; top: 2px; bottom: 2px; width: 1px; background: #6b7a70"></span>
+<span style="position: absolute; left: 54%; top: 3px; width: 24px; height: 10px; margin-left: -12px; border-radius: 6px; background: {{rd}}; opacity: .85; box-shadow: 0 0 8px {{rd}}"></span>
+</div>
+</div>
+<div style="position: relative; width: 16px; flex: none; border-radius: 8px; background: #0f1d14; box-shadow: inset 0 0 0 1px #2c4a36, inset 3px 0 4px rgba(0,0,0,.6)">
+<span style="position: absolute; top: 42%; left: 2px; right: 2px; height: 1px; background: #6b7a70"></span><span style="position: absolute; top: 58%; left: 2px; right: 2px; height: 1px; background: #6b7a70"></span>
+<span style="position: absolute; top: 62%; left: 3px; width: 10px; height: 24px; margin-top: -12px; border-radius: 6px; background: {{rd}}; opacity: .85; box-shadow: 0 0 8px {{rd}}"></span>
+</div>
+<svg width="125" height="125" viewBox="0 0 120 120" style="flex: none" role="img" aria-label="Level scope, bubble slightly low and right">
+<circle cx="60" cy="60" r="58" fill="#0c1312"></circle>
+<g fill="none" stroke="{{rd}}"><circle cx="60" cy="60" r="54" stroke-opacity=".7"></circle><circle cx="60" cy="60" r="36" stroke-opacity=".35"></circle><circle cx="60" cy="60" r="18" stroke-opacity=".35"></circle><path d="M6 60H114M60 6V114" stroke-opacity=".2"></path><path d="M114.0 60.0L109.0 60.0M106.8 87.0L102.4 84.5M87.0 106.8L84.5 102.4M60.0 114.0L60.0 109.0M33.0 106.8L35.5 102.4M13.2 87.0L17.6 84.5M6.0 60.0L11.0 60.0M13.2 33.0L17.6 35.5M33.0 13.2L35.5 17.6M60.0 6.0L60.0 11.0M87.0 13.2L84.5 17.6M106.8 33.0L102.4 35.5" stroke-opacity=".8"></path></g>
+<g class="sw"><path d="M60 60L60 6A54 54 0 0 1 101.4 25.3Z" fill="{{rd}}" fill-opacity=".14"></path><path d="M60 60L101.4 25.3" stroke="{{rd}}" stroke-opacity=".8"></path></g>
+<path d="M55 60H65M60 55V65" stroke="#4fd1e8" stroke-width="1.5"></path>
+<circle cx="67.2" cy="81.6" r="8" fill="{{rd}}" fill-opacity=".2"></circle><circle cx="67.2" cy="81.6" r="4" fill="{{rd}}"></circle>
+</svg>
+</div>
+</a>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex: 1; min-height: 0">
+<div class="pl" style="display: flex; flex-direction: column; padding: 16px 18px">
+<i class="s tl" style="transform: rotate(-10deg)"></i><i class="s tr" style="transform: rotate(45deg)"></i><i class="s bl" style="transform: rotate(15deg)"></i><i class="s br" style="transform: rotate(-60deg)"></i>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px"><span class="lb">SPD</span><span class="un">KM/H</span></div>
+<div class="gl" style="flex: 1; min-height: 0; padding: 0">
+<svg width="100%" height="100%" viewBox="0 0 150 120" role="img" aria-label="Speed 47 kilometres per hour" font-family="'B612 Mono', monospace">
+<defs><clipPath id="tp"><rect x="8" y="4" width="54" height="112" rx="3"></rect></clipPath></defs>
+<rect x="8" y="4" width="54" height="112" rx="3" fill="#151a1c"></rect>
+<g clip-path="url(#tp)" stroke="#ece9df" stroke-width="1.2"><path d="M50 4.8H62M50 28.8H62M50 52.8H62M50 76.8H62M50 100.8H62M56 16.8H62M56 40.8H62M56 64.8H62M56 88.8H62M56 112.8H62"></path>
+<g fill="#ece9df" stroke="none" font-size="10" text-anchor="end"><text x="46" y="8.3">70</text><text x="46" y="32.3">60</text><text x="46" y="80.3">40</text><text x="46" y="104.3">30</text></g></g>
+<path d="M64 60V42" stroke="#e05ad8" stroke-width="2"></path><path d="M60 45L64 38L68 45Z" fill="#e05ad8"></path>
+<path d="M4 48H52L60 60L52 72H4Z" fill="#000" stroke="{{rd}}" stroke-width="1.4"></path>
+<text x="50" y="66.5" text-anchor="end" font-size="18" font-weight="700" fill="{{rd}}">47</text>
+<g font-size="8" fill="#b4b9bd" letter-spacing="1"><text x="80" y="20">MAX</text><text x="80" y="56">AVG</text><text x="80" y="92">GNSS</text></g>
+<g font-size="13" fill="#ece9df"><text x="80" y="35">82</text><text x="80" y="71">41</text><text x="80" y="107" fill="#4fd1e8">9 SAT</text></g>
+</svg>
+</div>
+</div>
+<div class="pl" style="display: flex; flex-direction: column; padding: 16px 18px">
+<i class="s tl" style="transform: rotate(80deg)"></i><i class="s tr" style="transform: rotate(10deg)"></i><i class="s bl" style="transform: rotate(-25deg)"></i><i class="s br" style="transform: rotate(40deg)"></i>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px"><span class="lb">ACC</span><span class="un">G</span></div>
+<div class="gl" style="flex: 1; min-height: 0; padding: 0">
+<svg width="100%" height="100%" viewBox="0 0 150 120" role="img" aria-label="Acceleration 2.31 g, peak 3.84 g" font-family="'B612 Mono', monospace">
+<circle cx="75" cy="62" r="53" fill="#111517"></circle>
+<path d="M41.1 95.9A48 48 0 1 1 108.9 95.9" fill="none" stroke="#ece9df" stroke-opacity=".35" stroke-width="1.5"></path>
+<path d="M119.3 43.6A48 48 0 0 1 108.9 95.9" fill="none" stroke="#ffb020" stroke-width="3"></path>
+<path d="M41.1 95.9L46.7 90.3M27.9 71.4L31.8 70.6M30.7 43.6L38.0 46.7M48.3 22.1L50.6 25.4M75.0 14.0L75.0 22.0M101.7 22.1L99.4 25.4M119.3 43.6L112.0 46.7M122.1 71.4L118.2 70.6M108.9 95.9L103.3 90.3" stroke="#ece9df" stroke-width="1.5"></path>
+<g font-size="9" fill="#b4b9bd" text-anchor="middle"><text x="51" y="89">0</text><text x="43.6" y="52">1</text><text x="75" y="31">2</text><text x="106.4" y="52">3</text><text x="99" y="89">4</text></g>
+<path d="M75 62L109.7 85.6" stroke="#ffb020" stroke-width="1.5"></path>
+<path d="M75 62L90 22.8" stroke="{{rd}}" stroke-width="2.6" stroke-linecap="round"></path>
+<circle cx="75" cy="62" r="4" fill="#30353a" stroke="#ece9df" stroke-width=".6"></circle>
+<text x="4" y="11" font-size="8" fill="#ffb020">PK 3.84</text>
+<text x="75" y="111" text-anchor="middle" font-size="15" font-weight="700" fill="{{rd}}">2.31</text>
+</svg>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex: 1; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 10px; min-height: 0">
+<div class="pl" style="flex: 1; display: flex; gap: 10px; padding: 11px 18px">
+<i class="s tl" style="transform: rotate(30deg)"></i><i class="s tr" style="transform: rotate(-70deg)"></i><i class="s bl" style="transform: rotate(0deg)"></i><i class="s br" style="transform: rotate(55deg)"></i>
+<div style="width: 32px; display: flex; flex-direction: column; justify-content: center; gap: 6px"><span class="lb">LGT</span><span class="un">LX</span></div>
+<div class="gl" style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 10px">
+<span class="mo" style="font-size: 20px; font-weight: 700; color: {{rd}}">812</span>
+<svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><g fill="{{rd}}"><rect x="0" y="14" width="4" height="6"></rect><rect x="5.5" y="11" width="4" height="9"></rect><rect x="11" y="8" width="4" height="12"></rect><rect x="16.5" y="4" width="4" height="16"></rect></g><rect x="22" y="0" width="4" height="20" fill="#2a3033"></rect></svg>
+</div>
+</div>
+<div class="pl" style="flex: 1; display: flex; gap: 10px; padding: 11px 18px">
+<i class="s tl" style="transform: rotate(-45deg)"></i><i class="s tr" style="transform: rotate(15deg)"></i><i class="s bl" style="transform: rotate(60deg)"></i><i class="s br" style="transform: rotate(-20deg)"></i>
+<div style="width: 32px; display: flex; flex-direction: column; justify-content: center; gap: 6px"><span class="lb">BAR</span><span class="un">HPA</span></div>
+<div class="gl" style="flex: 1; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #0a0c0d 0 6px, #15191b 6px 12px)">
+<div style="transform: rotate(-4deg); background: #ece9df; color: #8f1d1d; padding: 4px 9px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.6); text-align: center">
+<div style="font: 700 12px/1 'B612', sans-serif; letter-spacing: .2em">INOP</div>
+<div style="font: 400 7px/1 'B612 Mono', monospace; letter-spacing: .1em; margin-top: 3px">NO SENSOR</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pl" style="display: flex; flex-direction: column; padding: 16px 18px">
+<i class="s tl" style="transform: rotate(5deg)"></i><i class="s tr" style="transform: rotate(-30deg)"></i><i class="s bl" style="transform: rotate(45deg)"></i><i class="s br" style="transform: rotate(75deg)"></i>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px"><span class="lb">GRV</span><span class="un">M/S²</span></div>
+<div class="gl" style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 8px 10px">
+<span class="mo" style="font-size: 24px; font-weight: 700; line-height: 1; color: {{rd}}">9.806</span>
+<div style="display: grid; grid-template-columns: 10px 1fr 30px; gap: 5px 6px; align-items: center; font: 400 9px/1 'B612 Mono', monospace; color: #b4b9bd">
+<span>X</span><span style="position: relative; height: 4px; background: #22272a"><span style="position: absolute; left: 50%; top: -2px; width: 1px; height: 8px; background: #6b7378"></span><span style="position: absolute; left: 50%; top: 0; height: 4px; width: 3px; background: {{rd}}"></span></span><span style="text-align: right; color: #ece9df">0.12</span>
+<span>Y</span><span style="position: relative; height: 4px; background: #22272a"><span style="position: absolute; left: 50%; top: -2px; width: 1px; height: 8px; background: #6b7378"></span><span style="position: absolute; left: 0; top: 0; height: 4px; width: 50%; background: {{rd}}"></span></span><span style="text-align: right; color: #ece9df">−9.80</span>
+<span>Z</span><span style="position: relative; height: 4px; background: #22272a"><span style="position: absolute; left: 50%; top: -2px; width: 1px; height: 8px; background: #6b7378"></span><span style="position: absolute; left: 50%; top: 0; height: 4px; width: 5px; background: {{rd}}"></span></span><span style="text-align: right; color: #ece9df">0.31</span>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex: 1; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 10px; min-height: 0">
+<div class="pl" style="flex: 1; display: flex; gap: 10px; padding: 11px 18px">
+<i class="s tl" style="transform: rotate(65deg)"></i><i class="s tr" style="transform: rotate(-5deg)"></i><i class="s bl" style="transform: rotate(-40deg)"></i><i class="s br" style="transform: rotate(25deg)"></i>
+<div style="width: 32px; display: flex; flex-direction: column; justify-content: center; gap: 6px"><span class="lb">MAG</span><span class="un">µT</span></div>
+<div class="gl" style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 10px">
+<span class="mo" style="font-size: 20px; font-weight: 700; color: {{rd}}">48.2</span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 3px"><span class="un" style="font-size: 8px">HDG</span><span class="mo" style="font-size: 11px; color: #4fd1e8">012°</span></span>
+</div>
+</div>
+<div class="pl" style="flex: 1; display: flex; gap: 10px; padding: 11px 18px">
+<i class="s tl" style="transform: rotate(-15deg)"></i><i class="s tr" style="transform: rotate(50deg)"></i><i class="s bl" style="transform: rotate(10deg)"></i><i class="s br" style="transform: rotate(-55deg)"></i>
+<div style="width: 32px; display: flex; flex-direction: column; justify-content: center; gap: 6px"><span class="lb">NFC</span><span class="un">TAG</span></div>
+<div class="gl" style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 10px">
+<span class="mo" style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #4fd1e8; border: 1px solid #4fd1e8; padding: 4px 6px; border-radius: 2px">STBY</span>
+<span class="un" style="font-size: 8px; text-align: right; line-height: 1.3">HOLD<br>TAG</span>
+</div>
+</div>
+</div>
+<div class="pl" style="display: flex; flex-direction: column; padding: 16px 18px">
+<i class="s tl" style="transform: rotate(35deg)"></i><i class="s tr" style="transform: rotate(-80deg)"></i><i class="s bl" style="transform: rotate(-5deg)"></i><i class="s br" style="transform: rotate(20deg)"></i>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px"><span class="lb">TMP</span><span class="un">°C</span></div>
+<div class="gl" style="flex: 1; min-height: 0; display: flex; gap: 12px; padding: 8px 10px">
+<svg width="28" height="100%" viewBox="0 0 28 100" preserveAspectRatio="none" role="img" aria-label="Temperature 34.5 degrees, caution from 45" style="flex: none">
+<rect x="8" y="2" width="12" height="96" fill="#151a1c" stroke="#3a4044"></rect>
+<rect x="9" y="42.8" width="10" height="54.7" fill="{{rd}}"></rect>
+<rect x="22" y="18" width="4" height="8" fill="#ffb020"></rect><rect x="22" y="2" width="4" height="16" fill="#ff5a4f"></rect>
+<path d="M1 38.8L7 42.8L1 46.8Z" fill="#ece9df"></path>
+</svg>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0">
+<span class="mo" style="font-size: 24px; font-weight: 700; line-height: 1; color: {{rd}}">34.5</span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span class="un" style="font-size: 8px">SRC</span><span class="mo" style="font-size: 11px; color: #ece9df">BATT</span></span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span class="un" style="font-size: 8px">CAUT</span><span class="mo" style="font-size: 11px; color: #ffb020">45.0</span></span>
+</div>
+</div>
+</div>
+</div>
+
+<p style="margin: 0; height: 20px; flex: none; text-align: center; font: 400 9px/20px 'B612 Mono', monospace; letter-spacing: .2em; color: #9aa0a5">OFFLINE · AD-FREE · OPEN SOURCE</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"readout":{"editor":"color","default":"#5df08a","options":["#5df08a","#4fd1e8","#ece9df","#ff5a4f"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { rd: this.props.readout ?? '#5df08a' };
+  }
+}
+</script>
+</body>
+</html>

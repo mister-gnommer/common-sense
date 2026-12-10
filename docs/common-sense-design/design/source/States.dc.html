@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panel states and tokens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&amp;family=B612+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#111315}
+.pl{position:relative;box-sizing:border-box;border-radius:10px;background:linear-gradient(160deg,#454b50,#30353a 50%,#272b2f);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.7)}
+.s{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b3babf,#5a6166 55%,#2a2e31);box-shadow:0 1px 1px rgba(0,0,0,.8)}
+.s::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1.4px;background:#1b1e20}
+.tl{top:6px;left:6px}.tr{top:6px;right:6px}.bl{bottom:6px;left:6px}.br{bottom:6px;right:6px}
+.lb{font:700 11px/1 'B612',sans-serif;letter-spacing:.2em;color:#ece9df}
+.un{font:400 9px/1 'B612 Mono',monospace;letter-spacing:.12em;color:#b4b9bd}
+.gl{box-sizing:border-box;background:#0a0c0d;border-radius:6px;box-shadow:inset 0 2px 7px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.06)}
+.cap{margin:10px 0 0;font:400 11px/1.45 'B612',sans-serif;color:#b4b9bd}
+.sn{font:700 10px/1.3 'B612',sans-serif;color:#ece9df;margin-top:8px}
+.sh{font:400 9px/1.3 'B612 Mono',monospace;color:#9aa0a5}
+</style>
+</helmet>
+<div style="width: 900px; height: 640px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: column; gap: 28px; background: #1a1d1f; font-family: 'B612', sans-serif; color: #ece9df">
+<div>
+<h1 style="margin: 0; font: 700 26px/1 'B612', sans-serif; letter-spacing: .12em">PANEL STATES</h1>
+<p style="margin: 8px 0 0; font: 400 12px/1.4 'B612', sans-serif; color: #b4b9bd">Every instrument uses the same screwed plate. What sits behind the glass tells you whether the phone can feed it.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div>
+<div class="pl" style="height: 150px; display: flex; flex-direction: column; padding: 16px 18px">
+<i class="s tl" style="transform: rotate(20deg)"></i><i class="s tr" style="transform: rotate(-35deg)"></i><i class="s bl" style="transform: rotate(70deg)"></i><i class="s br" style="transform: rotate(5deg)"></i>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px"><span class="lb">BAR</span><span class="un">HPA</span></div>
+<div class="gl" style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 16px">
+<span style="font: 700 30px/1 'B612 Mono', monospace; color: #5df08a">1013.2</span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span class="un" style="font-size: 8px">3H</span><span style="font: 400 11px/1 'B612 Mono', monospace; color: #4fd1e8">▲ 0.4</span></span>
+</div>
+</div>
+<div class="sn">LIVE</div>
+<p class="cap" style="margin-top: 4px">Sensor present and reporting. Green glass readout, cyan for references and secondary values.</p>
+</div>
+<div>
+<div class="pl" style="height: 150px; display: flex; flex-direction: column; padding: 16px 18px">
+<i class="s tl" style="transform: rotate(-10deg)"></i><i class="s tr" style="transform: rotate(45deg)"></i><i class="s bl" style="transform: rotate(15deg)"></i><i class="s br" style="transform: rotate(-60deg)"></i>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px"><span class="lb">BAR</span><span class="un">HPA</span></div>
+<div class="gl" style="flex: 1; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #0a0c0d 0 6px, #15191b 6px 12px)">
+<div style="transform: rotate(-4deg); background: #ece9df; color: #8f1d1d; padding: 6px 14px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.6); text-align: center">
+<div style="font: 700 16px/1 'B612', sans-serif; letter-spacing: .2em">INOP</div>
+<div style="font: 400 8px/1 'B612 Mono', monospace; letter-spacing: .1em; margin-top: 4px">NO SENSOR</div>
+</div>
+</div>
+</div>
+<div class="sn">INOP · NO SENSOR</div>
+<p class="cap" style="margin-top: 4px">The phone lacks the hardware. A paper placard over striped glass, like a grounded gauge.</p>
+</div>
+<div>
+<div class="pl" style="height: 150px; display: flex; flex-direction: column; padding: 16px 18px">
+<i class="s tl" style="transform: rotate(80deg)"></i><i class="s tr" style="transform: rotate(10deg)"></i><i class="s bl" style="transform: rotate(-25deg)"></i><i class="s br" style="transform: rotate(40deg)"></i>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px"><span class="lb">BAR</span><span class="un">HPA</span></div>
+<div style="position: relative; flex: 1; border-radius: 6px; background: linear-gradient(170deg, #2a2f33, #1f2326); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px #121517, 0 2px 3px rgba(0,0,0,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+<i class="s" style="top: 50%; left: 8px; margin-top: -4px; transform: rotate(30deg)"></i><i class="s" style="top: 50%; right: 8px; margin-top: -4px; transform: rotate(-50deg)"></i>
+<span style="font: 700 12px/1 'B612', sans-serif; letter-spacing: .26em; color: #b4b9bd">NOT INSTALLED</span>
+<span style="font: 400 9px/1 'B612 Mono', monospace; letter-spacing: .2em; color: #ffb020">SOON</span>
+</div>
+</div>
+<div class="sn">BLANKING PLATE · COMING SOON</div>
+<p class="cap" style="margin-top: 4px">Feature not shipped yet. A cover plate screwed over the hole where the instrument will go.</p>
+</div>
+</div>
+
+<div>
+<div class="un" style="margin-bottom: 10px">COLOUR</div>
+<div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px">
+<div><div style="height: 40px; border-radius: 6px; background: #1a1d1f; box-shadow: inset 0 0 0 1px #3a4044"></div><div class="sn">panel</div><div class="sh">#1A1D1F</div></div>
+<div><div style="height: 40px; border-radius: 6px; background: linear-gradient(160deg, #454b50, #272b2f)"></div><div class="sn">plate</div><div class="sh">#30353A</div></div>
+<div><div style="height: 40px; border-radius: 6px; background: #0a0c0d; box-shadow: inset 0 0 0 1px #3a4044"></div><div class="sn">glass</div><div class="sh">#0A0C0D</div></div>
+<div><div style="height: 40px; border-radius: 6px; background: #ece9df"></div><div class="sn">stencil</div><div class="sh">#ECE9DF</div></div>
+<div><div style="height: 40px; border-radius: 6px; background: #5df08a"></div><div class="sn">reading</div><div class="sh">#5DF08A</div></div>
+<div><div style="height: 40px; border-radius: 6px; background: #4fd1e8"></div><div class="sn">reference</div><div class="sh">#4FD1E8</div></div>
+<div><div style="height: 40px; border-radius: 6px; background: #ffb020"></div><div class="sn">caution</div><div class="sh">#FFB020</div></div>
+<div><div style="height: 40px; border-radius: 6px; background: #ff5a4f"></div><div class="sn">warning</div><div class="sh">#FF5A4F</div></div>
+<div><div style="height: 40px; border-radius: 6px; background: #e05ad8"></div><div class="sn">trend</div><div class="sh">#E05AD8</div></div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div><div class="un" style="margin-bottom: 10px">B612 · LABELS (AIRBUS COCKPIT FACE)</div><div style="font: 700 22px/1 'B612', sans-serif; letter-spacing: .2em">LVL SPD ACC GRV</div></div>
+<div><div class="un" style="margin-bottom: 10px">B612 MONO · READOUTS</div><div style="font: 700 22px/1 'B612 Mono', monospace; color: #5df08a">47 · 2.31 · 9.806</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":900,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
