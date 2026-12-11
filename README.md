@@ -107,7 +107,7 @@ Polish translations use plain Latin letters in place of diacritics (for example,
 
 ### plan
 
-The first milestone is a working Level tool with zeroing, saved calibrations, and tests. The [design handoff](docs/common-sense-design/README.md) is a starting point for the visual style.
+The first milestone is a working Level tool with zeroing, saved calibrations, and tests. The [design handoff](docs/common-sense-design/README.md) is the approved visual baseline.
 
 Planned OpenSpec changes
 
