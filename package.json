@@ -6,8 +6,7 @@
   "scripts": {
     "prestart": "npm run i18n:compile",
     "start": "expo start",
-    "prelint": "npm run i18n:compile",
-    "lint": "eslint . --max-warnings=0",
+    "lint": "biome lint . --error-on-warnings",
     "pretypecheck": "npm run i18n:compile",
     "typecheck": "tsc --noEmit",
     "test": "node --test",
@@ -33,12 +32,11 @@
     "uniwind": "1.14.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@lingui/babel-plugin-lingui-macro": "6.12.0",
     "@lingui/cli": "6.12.0",
     "@types/react": "19.3.0",
     "babel-preset-expo": "58.0.29",
-    "eslint": "9.39.5",
-    "eslint-config-expo": "58.0.4",
     "react-dom": "19.3.0",
     "typescript": "6.0.3"
   },

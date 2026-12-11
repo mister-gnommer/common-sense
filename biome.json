@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": ["src/**", "test/**", "*.config.*", "!src/locales/*/messages.ts", "!src/uniwind-env.d.ts"]
+  },
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "linter": {
+    "domains": { "react": "recommended", "reactNative": "recommended" }
+  }
+}

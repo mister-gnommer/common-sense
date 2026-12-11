@@ -97,9 +97,9 @@ npm ci
 npm start
 ```
 
-Run the local checks with `npm test`, `npm run lint`, `npm run typecheck`, and `npm run i18n:check`.
+Run the local checks with `npm test`, `npm run lint` (Biome), `npm run typecheck`, and `npm run i18n:check`.
 
-When editing translations, run `npm run i18n:extract`, update the `.po` catalogs, and run `npm run i18n:check` to check sync and Polish coverage. `npm run i18n:compile` generates the bundled catalogs. Start, lint, and typecheck run this step automatically.
+When editing translations, run `npm run i18n:extract`, update the `.po` catalogs, and run `npm run i18n:check` to check sync and Polish coverage. `npm run i18n:compile` generates the bundled catalogs. Start and typecheck run this step automatically.
 
 ### Polish copy
 
