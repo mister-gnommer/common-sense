@@ -23,10 +23,7 @@ Use GPS/GLONASS to check your current speed.
 
 ### level
 
-> [!NOTE]
-> Coming soon
-
-Check if something is level. Tap the panel to set a new zero point or recall a previous one.
+Check if something is level. The dashboard shows live roll and pitch, two vials, and a mini scope. Tap the panel for a larger scope and overall inclination. Custom zero points and saved calibrations are coming soon.
 
 ### acceleration
 
@@ -101,13 +98,17 @@ Run the local checks with `npm test`, `npm run lint` (Biome), `npm run typecheck
 
 When editing translations, run `npm run i18n:extract`, update the `.po` catalogs, and run `npm run i18n:check` to check sync and Polish coverage. `npm run i18n:compile` generates the bundled catalogs. Start and typecheck run this step automatically.
 
+#### End-to-end tests
+
+With `adb` and `maestro` on your PATH, connect an Android device with USB debugging enabled and Expo Go installed, then run `npm run test:maestro`.
+
 ### Polish copy
 
 Polish translations use plain Latin letters in place of diacritics (for example, `ą` → `a`, `ć` → `c`, `ł` → `l`, `ó` → `o`). This keeps the cockpit typography consistent with the bundled B612 fonts, which lack several Polish glyphs.
 
 ### plan
 
-The first milestone is a working Level tool with zeroing, saved calibrations, and tests. The [design handoff](docs/common-sense-design/README.md) is a starting point for the visual style.
+The first milestone is a working Level tool with zeroing, saved calibrations, and tests. The [design handoff](docs/common-sense-design/README.md) is the approved visual baseline.
 
 Planned OpenSpec changes
 
