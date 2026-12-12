@@ -10,7 +10,7 @@ import { formatAngle } from '../level/presentation';
 import type { LevelState } from '../level/session';
 import type { Tilt } from '../level/tilt';
 import { useLevelReading } from '../level/use-level-reading';
-import { BlankingPlate, Glass, MetalSurface, Plate, Stencil } from './cockpit';
+import { BlankingPlate, Glass, MetalSurface, Plate, Stencil } from './cockpit-parts';
 import { LevelScope, LevelVial } from './level-gauges';
 
 const controlColors = ['#3c4146', '#24282b'];

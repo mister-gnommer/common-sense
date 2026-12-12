@@ -1,25 +1,13 @@
 import { useLingui } from '@lingui/react/macro';
 import { Text, useWindowDimensions, View } from 'react-native';
 
-import { type InstrumentCode, instrumentNames } from '../dashboard/instruments';
-import { BlankingPlate, Plate, Stencil } from './cockpit';
-
-const instrumentUnits: Record<InstrumentCode, string> = {
-  LVL: '°',
-  SPD: 'KM/H',
-  ACC: 'G',
-  LGT: 'LX',
-  BAR: 'HPA',
-  GRV: 'M/S²',
-  MAG: 'μT',
-  NFC: 'TAG',
-  TMP: '°C',
-};
+import { type InstrumentCode, instrumentNames, instrumentUnits } from '../dashboard/instruments';
+import { BlankingPlate, Plate, Stencil } from './cockpit-parts';
 
 const compactPanels = new Set<InstrumentCode>(['LGT', 'BAR', 'MAG', 'NFC']);
 
-/** Groups the instrument name and status into one announcement for screen readers. */
-export function ComingSoonPanel({ code }: { code: InstrumentCode }) {
+/** Renders a blanking plate sized for its dashboard slot and announces the instrument's coming-soon status. */
+export function ComingSoonPanel({ code }: { code: InstrumentCode }): React.JSX.Element {
   const { i18n, t } = useLingui();
   const instrumentName = i18n._(instrumentNames[code]);
   const compact = compactPanels.has(code);

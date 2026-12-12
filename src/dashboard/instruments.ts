@@ -13,3 +13,15 @@ export const instrumentNames = {
 };
 
 export type InstrumentCode = keyof typeof instrumentNames;
+
+export const instrumentUnits: Record<InstrumentCode, string> = {
+  LVL: '°',
+  SPD: 'KM/H',
+  ACC: 'G',
+  LGT: 'LX',
+  BAR: 'HPA',
+  GRV: 'M/S²',
+  MAG: 'μT',
+  NFC: 'TAG',
+  TMP: '°C',
+};

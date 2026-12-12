@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/components/coming-soon-panel.tsx:35
+#: src/components/coming-soon-panel.tsx:23
 msgid "{instrumentName}, coming soon"
 msgstr "{instrumentName}, coming soon"
 
@@ -83,7 +83,7 @@ msgstr "NFC"
 msgid "No sensor"
 msgstr "No sensor"
 
-#: src/components/coming-soon-panel.tsx:46
+#: src/components/coming-soon-panel.tsx:34
 msgid "Not installed"
 msgstr "Not installed"
 
@@ -103,7 +103,7 @@ msgstr "Roll: {rollValue} degrees"
 msgid "SENSOR PANEL · v0.1"
 msgstr "SENSOR PANEL · v0.1"
 
-#: src/components/coming-soon-panel.tsx:46
+#: src/components/coming-soon-panel.tsx:34
 #: src/components/level-display.tsx:297
 msgid "Soon"
 msgstr "Soon"

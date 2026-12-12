@@ -4,6 +4,7 @@ import type { InstrumentCode } from '../dashboard/instruments';
 import { ComingSoonPanel } from './coming-soon-panel';
 import { LevelPanel } from './level-display';
 
+// Register implemented dashboard panels here as they ship.
 const livePanels: Partial<Record<InstrumentCode, ComponentType>> = { LVL: LevelPanel };
 
 /** Keeps the dashboard slot stable as individual instruments ship. */
