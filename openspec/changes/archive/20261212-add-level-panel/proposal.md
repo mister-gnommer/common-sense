@@ -2,7 +2,7 @@
 
 ## Why
 
-Level gives users a quick way to check a surface with their phone, even offline. The dashboard and Level detail screen should look like the approved cockpit instruments in the [design handoff](../../../docs/common-sense-design/README.md).
+Level gives users a quick way to check a surface with their phone, even offline. The dashboard and Level detail screen should look like the approved cockpit instruments in the [design handoff](../../../../docs/common-sense-design/README.md).
 
 ## What Changes
 

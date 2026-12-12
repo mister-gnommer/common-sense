@@ -16,6 +16,8 @@ The dashboard's `LVL` panel SHALL show live roll and pitch readings, a horizonta
 
 The dashboard's `LVL` plate SHALL show a localized details hint above its glass and open the Level detail screen when activated anywhere on the plate in any motion data state.
 
+Transitions between the dashboard and Level details SHALL use the dark cockpit background throughout.
+
 #### Scenario: Show the details hint in the active language
 
 - **WHEN** the dashboard opens in English or Polish
@@ -33,6 +35,12 @@ The dashboard's `LVL` plate SHALL show a localized details hint above its glass 
 - **GIVEN** the Level panel is waiting for data or shows unavailable
 - **WHEN** the user activates the `LVL` panel
 - **THEN** the Level detail screen opens
+
+#### Scenario: Keep the cockpit background during navigation
+
+- **GIVEN** the dashboard is open
+- **WHEN** the user opens Level details and returns with `HOM` or the system Back control
+- **THEN** the background behind the moving screens stays dark during both transitions
 
 ## MODIFIED Requirements
 
