@@ -1,0 +1,14 @@
+appId: host.exp.exponent
+---
+- stopApp
+- openLink: ${EXPO_GO_URL}/--/level
+- extendedWaitUntil:
+    visible:
+      id: level-detail-heading
+    timeout: 45000
+- assertVisible:
+    id: level-degree-indicator
+- tapOn:
+    id: level-back
+- assertVisible:
+    id: level-panel

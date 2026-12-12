@@ -15,11 +15,13 @@ import { messages as polish } from '../locales/pl/messages';
 const locale = selectDashboardLocale(getLocales());
 i18n.loadAndActivate({ locale, messages: locale === 'pl' ? polish : english });
 
+/** Provides the bundled instrument fonts and locale to every screen. */
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     'B612-Bold': require('../../docs/common-sense-design/fonts/B612-Bold.ttf'),
     'B612-Regular': require('../../docs/common-sense-design/fonts/B612-Regular.ttf'),
     'B612Mono-Regular': require('../../docs/common-sense-design/fonts/B612Mono-Regular.ttf'),
+    'B612Mono-Bold': require('../../docs/common-sense-design/fonts/B612Mono-Bold.ttf'),
   });
 
   if (!fontsLoaded && !fontError) {

@@ -23,10 +23,7 @@ Use GPS/GLONASS to check your current speed.
 
 ### level
 
-> [!NOTE]
-> Coming soon
-
-Check if something is level. Tap the panel to set a new zero point or recall a previous one.
+Check if something is level. The dashboard shows live roll and pitch, two vials, and a mini scope. Tap the panel for a larger scope and overall inclination. Custom zero points and saved calibrations are coming soon.
 
 ### acceleration
 
@@ -100,6 +97,10 @@ npm start
 Run the local checks with `npm test`, `npm run lint` (Biome), `npm run typecheck`, and `npm run i18n:check`.
 
 When editing translations, run `npm run i18n:extract`, update the `.po` catalogs, and run `npm run i18n:check` to check sync and Polish coverage. `npm run i18n:compile` generates the bundled catalogs. Start and typecheck run this step automatically.
+
+#### End-to-end tests
+
+With `adb` and `maestro` on your PATH, connect an Android device with USB debugging enabled and Expo Go installed, then run `npm run test:maestro`.
 
 ### Polish copy
 

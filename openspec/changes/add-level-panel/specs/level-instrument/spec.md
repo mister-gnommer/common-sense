@@ -6,6 +6,23 @@ Let users check whether a surface is level by resting their phone on it and read
 
 ## ADDED Requirements
 
+### Requirement: Portrait Level orientation
+
+The dashboard and Level detail screen SHALL request portrait orientation on native phones so the readings follow the edges shown on screen. On Android, Level SHALL show readings only on portrait displays narrower than 600 dp.
+
+#### Scenario: Rotate the phone with auto-rotate enabled
+
+- **GIVEN** a native phone with a display that honors the portrait lock has auto-rotate enabled and shows the dashboard or Level details
+- **WHEN** the user turns the phone sideways
+- **THEN** the screen remains in portrait
+
+#### Scenario: Switch to an unsupported Android display
+
+- **GIVEN** Level shows live readings on a supported Android phone display
+- **WHEN** the display changes to landscape or a portrait display at least 600 dp wide
+- **THEN** Level shows a localized unavailable reason in place of the readings and markers
+- **AND** fresh readings resume when the user returns to a supported display
+
 ### Requirement: Live tilt relative to horizontal
 
 Level SHALL show signed roll and pitch in degrees on the dashboard and detail screen when current motion data is available. Both views SHALL show a roll vial, a pitch vial, and a two-axis scope. The detail screen SHALL show overall inclination alongside roll and pitch in a separate readout strip.

@@ -7,25 +7,53 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/components/coming-soon-panel.tsx:14
+#: src/components/coming-soon-panel.tsx:35
 msgid "{instrumentName}, coming soon"
 msgstr "{instrumentName}, coming soon"
+
+#: src/components/level-display.tsx:147
+msgid "{name}, {status}"
+msgstr "{name}, {status}"
+
+#: src/components/level-display.tsx:146
+msgid "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees."
+msgstr "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees."
 
 #: src/dashboard/instruments.ts:6
 msgid "Acceleration"
 msgstr "Acceleration"
 
+#: src/components/level-display.tsx:245
+msgid "Back to dashboard"
+msgstr "Back to dashboard"
+
 #: src/dashboard/instruments.ts:8
 msgid "Barometer"
 msgstr "Barometer"
 
+#: src/components/level-display.tsx:297
+msgid "Calibration"
+msgstr "Calibration"
+
 #: src/components/coming-soon-panel.tsx:25
-msgid "Coming soon"
-msgstr "Coming soon"
+#~ msgid "Coming soon"
+#~ msgstr "Coming soon"
+
+#: src/components/level-display.tsx:270
+msgid "Degrees"
+msgstr "Degrees"
 
 #: src/dashboard/instruments.ts:9
 msgid "Gravity"
 msgstr "Gravity"
+
+#: src/components/level-display.tsx:225
+#~ msgid "Home"
+#~ msgstr "Home"
+
+#: src/components/level-display.tsx:36
+msgid "Inclination: {tiltValue} degrees"
+msgstr "Inclination: {tiltValue} degrees"
 
 #: src/dashboard/instruments.ts:4
 msgid "Level"
@@ -35,18 +63,67 @@ msgstr "Level"
 msgid "Light"
 msgstr "Light"
 
+#: src/components/level-display.tsx:52
+msgid "Live"
+msgstr "Live"
+
 #: src/dashboard/instruments.ts:10
 msgid "Magnetic"
 msgstr "Magnetic"
+
+#: src/components/level-display.tsx:50
+msgid "Motion data unavailable"
+msgstr "Motion data unavailable"
 
 #: src/dashboard/instruments.ts:11
 msgid "NFC"
 msgstr "NFC"
 
+#: src/components/level-display.tsx:50
+msgid "No sensor"
+msgstr "No sensor"
+
+#: src/components/coming-soon-panel.tsx:46
+msgid "Not installed"
+msgstr "Not installed"
+
+#: src/app/index.tsx:47
+msgid "OFFLINE · AD-FREE · OPEN SOURCE"
+msgstr "OFFLINE · AD-FREE · OPEN SOURCE"
+
+#: src/components/level-display.tsx:35
+msgid "Pitch: {pitchValue} degrees"
+msgstr "Pitch: {pitchValue} degrees"
+
+#: src/components/level-display.tsx:34
+msgid "Roll: {rollValue} degrees"
+msgstr "Roll: {rollValue} degrees"
+
+#: src/app/index.tsx:31
+msgid "SENSOR PANEL · v0.1"
+msgstr "SENSOR PANEL · v0.1"
+
+#: src/components/coming-soon-panel.tsx:46
+#: src/components/level-display.tsx:297
+msgid "Soon"
+msgstr "Soon"
+
 #: src/dashboard/instruments.ts:5
 msgid "Speed"
 msgstr "Speed"
 
+#: src/components/level-display.tsx:161
+msgid "TAP ▸ DETAILS"
+msgstr "TAP ▸ DETAILS"
+
 #: src/dashboard/instruments.ts:12
 msgid "Temperature"
 msgstr "Temperature"
+
+#: src/components/level-display.tsx:48
+msgid "Use a smaller portrait display"
+msgstr "Use a smaller portrait display"
+
+#: src/components/level-display.tsx:45
+msgid "Waiting for motion data"
+msgstr "Waiting for motion data"

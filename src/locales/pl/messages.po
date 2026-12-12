@@ -7,25 +7,53 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pl\n"
 
-#: src/components/coming-soon-panel.tsx:14
+#: src/components/coming-soon-panel.tsx:35
 msgid "{instrumentName}, coming soon"
 msgstr "{instrumentName}, wkrotce"
+
+#: src/components/level-display.tsx:147
+msgid "{name}, {status}"
+msgstr "{name}, {status}"
+
+#: src/components/level-display.tsx:146
+msgid "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees."
+msgstr "{name}, {status}. Przechylenie boczne: {roll} stopni. Pochylenie: {pitch} stopni."
 
 #: src/dashboard/instruments.ts:6
 msgid "Acceleration"
 msgstr "Przyspieszenie"
 
+#: src/components/level-display.tsx:245
+msgid "Back to dashboard"
+msgstr "Wroc do panelu"
+
 #: src/dashboard/instruments.ts:8
 msgid "Barometer"
 msgstr "Barometr"
 
+#: src/components/level-display.tsx:297
+msgid "Calibration"
+msgstr "Kalibracja"
+
 #: src/components/coming-soon-panel.tsx:25
-msgid "Coming soon"
-msgstr "Wkrotce"
+#~ msgid "Coming soon"
+#~ msgstr "Wkrotce"
+
+#: src/components/level-display.tsx:270
+msgid "Degrees"
+msgstr "Stopnie"
 
 #: src/dashboard/instruments.ts:9
 msgid "Gravity"
 msgstr "Grawitacja"
+
+#: src/components/level-display.tsx:225
+#~ msgid "Home"
+#~ msgstr "Panel"
+
+#: src/components/level-display.tsx:36
+msgid "Inclination: {tiltValue} degrees"
+msgstr "Nachylenie: {tiltValue} stopni"
 
 #: src/dashboard/instruments.ts:4
 msgid "Level"
@@ -35,18 +63,67 @@ msgstr "Poziomica"
 msgid "Light"
 msgstr "Swiatlo"
 
+#: src/components/level-display.tsx:52
+msgid "Live"
+msgstr "Na zywo"
+
 #: src/dashboard/instruments.ts:10
 msgid "Magnetic"
 msgstr "Pole magnetyczne"
+
+#: src/components/level-display.tsx:50
+msgid "Motion data unavailable"
+msgstr "Brak danych o ruchu"
 
 #: src/dashboard/instruments.ts:11
 msgid "NFC"
 msgstr "NFC"
 
+#: src/components/level-display.tsx:50
+msgid "No sensor"
+msgstr "Brak czujnika"
+
+#: src/components/coming-soon-panel.tsx:46
+msgid "Not installed"
+msgstr "Nie zamontowano"
+
+#: src/app/index.tsx:47
+msgid "OFFLINE · AD-FREE · OPEN SOURCE"
+msgstr "OFFLINE · BEZ REKLAM · OTWARTY KOD"
+
+#: src/components/level-display.tsx:35
+msgid "Pitch: {pitchValue} degrees"
+msgstr "Pochylenie: {pitchValue} stopni"
+
+#: src/components/level-display.tsx:34
+msgid "Roll: {rollValue} degrees"
+msgstr "Przechylenie boczne: {rollValue} stopni"
+
+#: src/app/index.tsx:31
+msgid "SENSOR PANEL · v0.1"
+msgstr "PANEL CZUJNIKOW · v0.1"
+
+#: src/components/coming-soon-panel.tsx:46
+#: src/components/level-display.tsx:297
+msgid "Soon"
+msgstr "Wkrotce"
+
 #: src/dashboard/instruments.ts:5
 msgid "Speed"
 msgstr "Predkosc"
 
+#: src/components/level-display.tsx:161
+msgid "TAP ▸ DETAILS"
+msgstr "DOTKNIJ ▸ SZCZEGOLY"
+
 #: src/dashboard/instruments.ts:12
 msgid "Temperature"
 msgstr "Temperatura"
+
+#: src/components/level-display.tsx:48
+msgid "Use a smaller portrait display"
+msgstr "Uzyj mniejszego ekranu w pionie"
+
+#: src/components/level-display.tsx:45
+msgid "Waiting for motion data"
+msgstr "Oczekiwanie na dane o ruchu"

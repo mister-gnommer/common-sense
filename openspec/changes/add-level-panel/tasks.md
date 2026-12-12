@@ -18,7 +18,7 @@
 
 ## 4. Handoff fidelity
 
-- [ ] 4.1 Port the shared plate, screw, glass, stencil, vial, and blanking treatments from the handoff HTML. Pin the SDK 58-compatible SVG dependency and verify Expo package compatibility and Android bundling.
-- [ ] 4.2 Restore the compact dashboard, live Level plate, localized details hint, and blanking plates for unreleased instruments. Add the distinct waiting and striped `INOP` treatments for Level and verify that the localized strings and accessible statuses remain covered.
-- [ ] 4.3 Restore the detail header, scope plate and vials, divided readout strip, and compact `REF` blanking plate. Port the mini and detail scope artwork and reduced-motion-aware sweep. Recheck marker direction, the 3° scope and 15° vial limits, and full numeric values beyond the limits.
-- [ ] 4.4 Add the near-level development fixture and update the Maestro assertions for the revised UI. Verify the fixture defaults, validate the flow definitions, and rerun `npm test`, `npm run lint`, `npm run typecheck`, and `npm run i18n:check`. Use the design's device verification section for the screenshot comparison and Android run.
+- [x] 4.1 Port the shared plate, screw, glass, stencil, vial, and blanking treatments from the handoff HTML. Pin the SDK 58-compatible SVG dependency and verify Expo package compatibility and Android bundling.
+- [x] 4.2 Restore the compact dashboard, live Level plate, localized details hint, and blanking plates for unreleased instruments. Add the distinct waiting and striped `INOP` treatments for Level and verify that the localized strings and accessible statuses remain covered.
+- [x] 4.3 Restore the detail header, scope plate and vials, divided readout strip, and compact `REF` blanking plate. Port the mini and detail scope artwork and reduced-motion-aware sweep. Recheck marker direction, the 3° scope and 15° vial limits, and full numeric values beyond the limits.
+- [x] 4.4 Add the near-level development fixture and update the Maestro assertions for the revised UI. Verify the fixture defaults, validate the flow definitions, and rerun `npm test`, `npm run lint`, `npm run typecheck`, and `npm run i18n:check`. Use the design's device verification section for the screenshot comparison and Android run.
