@@ -1,0 +1,27 @@
+appId: host.exp.exponent
+---
+- stopApp
+- openLink: ${EXPO_GO_URL}
+- extendedWaitUntil:
+    visible:
+      id: level-panel
+    timeout: 45000
+- assertVisible:
+    id: level-panel
+    text: '(Level|Poziomica), ${LEVEL_STATUS}'
+- tapOn:
+    id: level-panel
+- assertVisible:
+    id: level-detail-heading
+- assertVisible:
+    id: level-degree-indicator
+- assertVisible:
+    id: level-detail-motion-status
+    text: ${LEVEL_STATUS}
+- assertNotVisible:
+    id: level-detail-roll
+- tapOn:
+    id: level-back
+- assertVisible:
+    id: level-panel
+    text: '(Level|Poziomica), ${LEVEL_STATUS}'

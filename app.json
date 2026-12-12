@@ -2,7 +2,9 @@
   "expo": {
     "name": "Common Sense",
     "slug": "common-sense",
+    "scheme": "common-sense",
     "version": "0.1.0",
+    "orientation": "portrait",
     "plugins": ["expo-router"]
   }
 }

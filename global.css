@@ -5,11 +5,21 @@
   --color-dashboard: #1a1d1f;
   --color-plate: #30353a;
   --color-plate-edge: #454b50;
-  --color-glass: #15191b;
+  --color-glass: #0a0c0d;
+  --color-panel-muted: #9aa0a5;
   --color-stencil: #ece9df;
   --color-stencil-dim: #b4b9bd;
   --color-caution: #ffb020;
+  --color-level-reading: #5df08a;
+  --color-level-reference: #4fd1e8;
+  --color-level-scope: #0c1312;
+  --color-level-vial: #0f1d14;
+  --color-level-vial-edge: #2c4a36;
+  --color-level-vial-mark: #6b7a70;
+  --color-level-placard: #ece9df;
+  --color-level-placard-ink: #8f1d1d;
   --font-display: 'B612-Bold';
   --font-label: 'B612-Regular';
   --font-instrument: 'B612Mono-Regular';
+  --font-reading: 'B612Mono-Bold';
 }

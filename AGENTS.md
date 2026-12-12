@@ -3,7 +3,8 @@
 ## Scope and design
 
 - Follow the active milestone in [README.md](README.md) and the active OpenSpec change.
-- Use the [design handoff](docs/common-sense-design/README.md) as initial visual guidance, especially for colors and typography.
+- Treat the [design handoff](docs/common-sense-design/README.md) as the approved visual baseline. Read the relevant HTML and inspect the previews before planning or implementing UI. Match the layout, controls, labels, and styling for features in scope. Agree on material visual departures with the user and record them in the active OpenSpec change before implementing them.
+- During verification, compare screenshots of the running UI with the matching handoff previews. Report differences and mark visual verification pending if a running build is unavailable.
 - Keep sensor features offline and ad-free. Store preferences and saved calibrations on-device with Zustand and MMKV.
 - Write Polish translations without diacritics. See [Polish copy](README.md#polish-copy).
 - Check whether each sensor is available on the device before reading it.

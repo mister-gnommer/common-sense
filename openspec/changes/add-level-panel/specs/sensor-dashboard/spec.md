@@ -1,0 +1,63 @@
+# Spec Delta
+
+## ADDED Requirements
+
+### Requirement: Live Level dashboard panel
+
+The dashboard's `LVL` panel SHALL show live roll and pitch readings, a horizontal vial for roll, a vertical vial for pitch, a mini scope, and the `REF ◆ DEF` indicator when current motion data is available.
+
+#### Scenario: Read a tilted surface from the dashboard
+
+- **GIVEN** the phone is held on a tilted surface and Level has a valid reading
+- **WHEN** the user looks at the dashboard
+- **THEN** the Level panel shows roll and pitch in degrees and all three gauges reflect the same reading
+
+### Requirement: Level detail entry point
+
+The dashboard's `LVL` plate SHALL show a localized details hint above its glass and open the Level detail screen when activated anywhere on the plate in any motion data state.
+
+#### Scenario: Show the details hint in the active language
+
+- **WHEN** the dashboard opens in English or Polish
+- **THEN** the `LVL` plate shows `TAP ▸ DETAILS` in English and `DOTKNIJ ▸ SZCZEGOLY` in Polish
+
+#### Scenario: Open and return from live Level
+
+- **GIVEN** the Level panel shows a live reading
+- **WHEN** the user activates the `LVL` panel
+- **THEN** the Level detail screen opens
+- **AND** the detail screen's return control takes the user back to the dashboard
+
+#### Scenario: Open Level without motion data
+
+- **GIVEN** the Level panel is waiting for data or shows unavailable
+- **WHEN** the user activates the `LVL` panel
+- **THEN** the Level detail screen opens
+
+## MODIFIED Requirements
+
+### Requirement: Unreleased instruments
+
+An instrument whose functionality has yet to ship SHALL appear in the Coming Soon state using the handoff's screwed-in blanking plate.
+
+#### Scenario: Open the dashboard with an unreleased instrument
+
+- **GIVEN** an instrument has yet to ship
+- **WHEN** the dashboard opens
+- **THEN** its panel shows the Coming Soon state without measured values or a permission prompt for that instrument
+
+### Requirement: Accessible instrument status
+
+Each panel SHALL expose its instrument name and current status as an accessibility label in the selected language. The `LVL` panel SHALL expose a button role.
+
+#### Scenario: Focus an unreleased instrument with a screen reader
+
+- **GIVEN** Speed is still unreleased
+- **WHEN** the user focuses its panel with a screen reader
+- **THEN** the label gives both the instrument name and its Coming Soon status
+
+#### Scenario: Focus Level with a screen reader
+
+- **WHEN** the user focuses the `LVL` panel with a screen reader
+- **THEN** it is announced as a button with the localized Level name and its current status
+- **AND** live roll and pitch are accessible with their units whenever readings are available

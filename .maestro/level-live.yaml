@@ -1,0 +1,33 @@
+appId: host.exp.exponent
+---
+- stopApp
+- openLink: ${EXPO_GO_URL}
+- extendedWaitUntil:
+    visible:
+      id: level-panel
+    timeout: 45000
+- assertVisible:
+    id: level-panel
+    text: '(Level, Live[.] Roll: [+]6[.]0 degrees[.] Pitch: −2[.]0 degrees[.]|Poziomica, Na zywo[.] Przechylenie boczne: [+]6,0 stopni[.] Pochylenie: −2,0 stopni[.])'
+- tapOn:
+    id: level-panel
+    repeat: 2
+    delay: 10
+- assertVisible:
+    id: level-detail-heading
+- assertVisible:
+    id: level-degree-indicator
+    text: '(Degrees|Stopnie|° DEG)'
+- assertVisible:
+    id: level-detail-roll
+    text: '(Roll: [+]6[.]0 degrees|Przechylenie boczne: [+]6,0 stopni|[+]6[.,]0°)'
+- assertVisible:
+    id: level-detail-ptch
+    text: '(Pitch: −2[.]0 degrees|Pochylenie: −2,0 stopni|−2[.,]0°)'
+- assertVisible:
+    id: level-detail-tilt
+    text: '(Inclination: 6[.]3 degrees|Nachylenie: 6,3 stopni|6[.,]3°)'
+- back
+- assertVisible:
+    id: level-panel
+    text: '(Level, Live[.] Roll: [+]6[.]0 degrees[.] Pitch: −2[.]0 degrees[.]|Poziomica, Na zywo[.] Przechylenie boczne: [+]6,0 stopni[.] Pochylenie: −2,0 stopni[.])'
