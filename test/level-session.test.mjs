@@ -166,7 +166,7 @@ test('a focused route releases the sensor on background and blur, then starts fr
   assert.equal(sensorListeners.size, 0);
   assert.equal(deadlines.size, 0);
   firstReading(FLAT);
-  assert.equal(states.at(-1).reading.roll, 90);
+  assert.equal(states.at(-1).status, 'waiting');
 
   moveAppTo('active');
   assert.equal(states.at(-1).status, 'waiting');
@@ -181,6 +181,7 @@ test('a focused route releases the sensor on background and blur, then starts fr
   blur();
   assert.equal(appListeners.size, 0);
   assert.equal(sensorListeners.size, 0);
+  assert.equal(states.at(-1).status, 'waiting');
   assert.equal(deadlines.size, 0);
   queuedAppEvent('active');
   assert.equal(availabilityChecks, 2);

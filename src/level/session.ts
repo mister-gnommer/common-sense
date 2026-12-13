@@ -28,20 +28,21 @@ const READING_TIMEOUT_MS = 2000;
 export function startFocusedLevelSession(
   session: LevelSession,
   appState: Pick<typeof AppState, 'currentState' | 'addEventListener'>,
-) {
+): () => void {
   let focused = true;
   let stop: (() => void) | undefined;
 
   /** Resuming starts a new session so stale readings and filter history are cleared. */
-  function syncForeground(state: typeof appState.currentState) {
+  function syncForeground(state: typeof appState.currentState): void {
     if (!focused) {
       return;
     }
     if (state === 'active') {
       stop ??= startLevelSession(session);
-    } else {
-      stop?.();
+    } else if (stop) {
+      stop();
       stop = undefined;
+      session.report({ status: 'waiting' });
     }
   }
 
@@ -52,6 +53,7 @@ export function startFocusedLevelSession(
     subscription.remove();
     stop?.();
     stop = undefined;
+    session.report({ status: 'waiting' });
   };
 }
 

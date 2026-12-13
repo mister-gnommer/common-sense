@@ -4,21 +4,43 @@ import { useId } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Defs, Path, Pattern, Rect } from 'react-native-svg';
+import { useStore } from 'zustand';
 
 import { instrumentNames } from '../dashboard/instruments';
+import { type Reference, relativeTilt } from '../level/calibration';
+import { calibrationStore } from '../level/calibration-store';
 import { formatAngle } from '../level/presentation';
 import type { LevelState } from '../level/session';
 import type { Tilt } from '../level/tilt';
 import { useLevelReading } from '../level/use-level-reading';
-import { BlankingPlate, Glass, MetalSurface, Plate, Stencil } from './cockpit-parts';
+import { Glass, MetalSurface, Plate, Stencil } from './cockpit-parts';
 import { LevelScope, LevelVial } from './level-gauges';
+import { LevelReferencePlate } from './level-reference-plate';
 
 const controlColors = ['#3c4146', '#24282b'];
 
-function DefaultReference() {
+/** Applies the shared reference while keeping the unadjusted sample available to ZERO. */
+function useCalibratedLevel(): ReturnType<typeof useLevelReading> & { reference: Reference } {
+  const { state, currentReading } = useLevelReading();
+  const calibration = useStore(calibrationStore, (store) => store.calibration);
+  return {
+    state: state.status === 'live' ? { ...state, reading: relativeTilt(state.reading, calibration) } : state,
+    reference: calibration.active,
+    currentReading,
+  };
+}
+
+/** Keeps the reference stencil consistent across the two Level surfaces. */
+function ReferenceIndicator({ reference, testID }: { reference: Reference; testID?: string }): React.JSX.Element {
+  const { t } = useLingui();
   return (
-    <Text className="font-instrument text-[9px] tracking-[1.1px] text-level-reference">
-      {'REF '}<Text className="text-[6px]">{'◆'}</Text>{' DEF'}
+    <Text
+      accessible
+      accessibilityLabel={t`Active reference ${reference}`}
+      className="font-instrument text-[9px] tracking-[1.1px] text-level-reference"
+      testID={testID}
+    >
+      {'REF '}<Text className="text-[6px]">{'◆'}</Text>{` ${reference}`}
     </Text>
   );
 }
@@ -107,7 +129,12 @@ function LevelStatus({
 }
 
 /** Arranges the dashboard readouts and the three gauges in one instrument plate. */
-function DashboardReadings({ reading, roll, pitch }: { reading: Tilt; roll: string; pitch: string }) {
+function DashboardReadings({ reading, roll, pitch, reference }: {
+  reading: Tilt;
+  roll: string;
+  pitch: string;
+  reference: Reference;
+}): React.JSX.Element {
   return (
     <Glass className="flex-row gap-3 p-2.5">
       <View className="min-w-0 flex-1 justify-between gap-2">
@@ -121,7 +148,7 @@ function DashboardReadings({ reading, roll, pitch }: { reading: Tilt; roll: stri
             </View>
           ))}
         </View>
-        <DefaultReference />
+        <ReferenceIndicator reference={reference} />
         <LevelVial degrees={reading.roll} />
       </View>
       <LevelVial degrees={reading.pitch} vertical />
@@ -133,8 +160,8 @@ function DashboardReadings({ reading, roll, pitch }: { reading: Tilt; roll: stri
 }
 
 /** Makes the whole dashboard tile a button with the current reading or status. */
-export function LevelPanel() {
-  const state = useLevelReading();
+export function LevelPanel(): React.JSX.Element {
+  const { state, reference } = useCalibratedLevel();
   const router = useRouter();
   const { i18n, t } = useLingui();
   const name = i18n._(instrumentNames.LVL);
@@ -143,7 +170,7 @@ export function LevelPanel() {
   const pitch = state.status === 'live' ? formatAngle(state.reading.pitch, i18n.locale) : '';
   const label =
     state.status === 'live'
-      ? t`${name}, ${status}. Roll: ${roll} degrees. Pitch: ${pitch} degrees.`
+      ? t`${name}, ${status}. Roll: ${roll} degrees. Pitch: ${pitch} degrees. Active reference ${reference}.`
       : t`${name}, ${status}`;
 
   return (
@@ -158,11 +185,11 @@ export function LevelPanel() {
         <View className="flex-row flex-wrap items-baseline justify-between gap-x-2 px-0.5">
           <Stencil label="LVL" />
           <Text testID="level-details-hint" className="font-instrument text-[9px] tracking-[1.1px] text-stencil-dim">
-            {t`TAP ▸ DETAILS`}
+            {t`TAP ▸ ZERO · MEM`}
           </Text>
         </View>
         {state.status === 'live' ? (
-          <DashboardReadings reading={state.reading} roll={roll} pitch={pitch} />
+          <DashboardReadings reading={state.reading} roll={roll} pitch={pitch} reference={reference} />
         ) : (
           <Glass className="flex-1">
             <LevelStatus status={state.status} label={status} testID="level-dashboard-motion-status" />
@@ -229,7 +256,7 @@ function DetailReadings({ reading }: { reading: Tilt }) {
 
 /** Presents live tilt details and provides a return path for both navigation and direct entry. */
 export function LevelDetail(): React.JSX.Element {
-  const state = useLevelReading();
+  const { state, currentReading, reference } = useCalibratedLevel();
   const router = useRouter();
   const { i18n, t } = useLingui();
   const status = useMotionStatus(state);
@@ -237,8 +264,8 @@ export function LevelDetail(): React.JSX.Element {
   return (
     <View className="flex-1 bg-dashboard" style={{ direction: 'ltr' }}>
       <SafeAreaView style={{ flex: 1 }}>
-        <ScrollView>
-          <View className="w-full max-w-[500px] self-center gap-2.5 p-3">
+        <ScrollView contentContainerStyle={styles.detailContent}>
+          <View className="w-full max-w-[500px] grow self-center gap-2.5 p-3">
             <View className="min-h-11 flex-row items-center justify-between gap-2">
               <Pressable
                 accessibilityRole="button"
@@ -279,7 +306,7 @@ export function LevelDetail(): React.JSX.Element {
             <Plate className="gap-2 px-[18px] py-4">
               <View className="flex-row flex-wrap items-baseline justify-between gap-2 px-0.5">
                 <Stencil label="SCOPE" />
-                <DefaultReference />
+                <ReferenceIndicator reference={reference} testID="level-detail-reference" />
               </View>
               <Glass className="p-2.5">
                 {state.status === 'live' ? (
@@ -292,10 +319,7 @@ export function LevelDetail(): React.JSX.Element {
               </Glass>
             </Plate>
             {state.status === 'live' ? <DetailReadings reading={state.reading} /> : null}
-            <Plate className="gap-2 px-[18px] py-3" testID="level-reference-cover">
-              <Stencil label="REF" />
-              <BlankingPlate label={t`Calibration`} status={t`Soon`} />
-            </Plate>
+            <LevelReferencePlate live={state.status === 'live'} currentReading={currentReading} />
           </View>
         </ScrollView>
       </SafeAreaView>
@@ -304,6 +328,7 @@ export function LevelDetail(): React.JSX.Element {
 }
 
 const styles = StyleSheet.create({
+  detailContent: { flexGrow: 1 },
   control: {
     width: 72,
     minHeight: 44,

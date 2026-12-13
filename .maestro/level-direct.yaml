@@ -1,7 +1,7 @@
-appId: host.exp.exponent
+appId: ${APP_ID}
 ---
 - stopApp
-- openLink: ${EXPO_GO_URL}/--/level
+- openLink: ${LEVEL_URL}
 - extendedWaitUntil:
     visible:
       id: level-detail-heading

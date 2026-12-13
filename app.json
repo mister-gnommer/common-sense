@@ -5,6 +5,8 @@
     "scheme": "common-sense",
     "version": "0.1.0",
     "orientation": "portrait",
+    "android": { "package": "io.github.mistergnommer.commonsense" },
+    "ios": { "bundleIdentifier": "io.github.mistergnommer.commonsense" },
     "plugins": ["expo-router"]
   }
 }

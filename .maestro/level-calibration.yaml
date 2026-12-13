@@ -1,0 +1,86 @@
+appId: ${APP_ID}
+---
+- stopApp
+- openLink: ${LEVEL_URL}
+- extendedWaitUntil:
+    visible:
+      id: level-detail-heading
+    timeout: 45000
+- scrollUntilVisible:
+    element:
+      id: level-memory-m1
+    direction: DOWN
+- assertVisible:
+    id: level-memory-m1
+    text: '(Memory M1 is empty|Pamiec M1 jest pusta)'
+- tapOn:
+    id: level-zero
+- longPressOn:
+    id: level-memory-m1
+- assertVisible:
+    id: level-zero
+    selected: true
+- tapOn:
+    id: level-memory-m1
+- assertVisible:
+    id: level-memory-m1
+    selected: true
+
+# Relaunch the native process with the same on-device store.
+- stopApp
+- openLink: ${LEVEL_URL}
+- extendedWaitUntil:
+    visible:
+      id: level-detail-reference
+      text: '(Active reference M1|Aktywne odniesienie M1|REF ◆ M1)'
+    timeout: 45000
+- scrollUntilVisible:
+    element:
+      id: level-memory-m1
+    direction: DOWN
+- assertVisible:
+    id: level-memory-m1
+    text: '(Memory M1[.] Roll: [+]6[.]0 degrees[.] Pitch: −2[.]0 degrees[.]|Pamiec M1[.] Przechylenie boczne: [+]6,0 stopni[.] Pochylenie: −2,0 stopni[.])'
+    selected: true
+- tapOn:
+    id: level-clear
+- scrollUntilVisible:
+    element:
+      id: level-detail-roll
+    direction: UP
+- assertVisible:
+    id: level-detail-roll
+    text: '(Roll: [+]6[.]0 degrees|Przechylenie boczne: [+]6,0 stopni|[+]6[.,]0°)'
+- assertVisible:
+    id: level-detail-ptch
+    text: '(Pitch: −2[.]0 degrees|Pochylenie: −2,0 stopni|−2[.,]0°)'
+
+# Recall through the control and check that both views use the saved reference.
+- scrollUntilVisible:
+    element:
+      id: level-memory-m1
+    direction: DOWN
+- tapOn:
+    id: level-memory-m1
+- scrollUntilVisible:
+    element:
+      id: level-detail-roll
+    direction: UP
+- assertVisible:
+    id: level-detail-roll
+    text: '(Roll: 0[.]0 degrees|Przechylenie boczne: 0,0 stopni|0[.,]0°)'
+- assertVisible:
+    id: level-detail-ptch
+    text: '(Pitch: 0[.]0 degrees|Pochylenie: 0,0 stopni|0[.,]0°)'
+- assertVisible:
+    id: level-detail-tilt
+    text: '(Inclination: 0[.]0 degrees|Nachylenie: 0,0 stopni|0[.,]0°)'
+- scrollUntilVisible:
+    element:
+      id: level-back
+    direction: UP
+- tapOn:
+    id: level-back
+- assertVisible:
+    id: level-panel
+    text: '(Level, Live[.] Roll: 0[.]0 degrees[.] Pitch: 0[.]0 degrees[.] Active reference M1[.]|Poziomica, Na zywo[.] Przechylenie boczne: 0,0 stopni[.] Pochylenie: 0,0 stopni[.] Aktywne odniesienie M1[.])'

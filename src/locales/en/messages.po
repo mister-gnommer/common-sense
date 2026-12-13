@@ -11,19 +11,23 @@ msgstr ""
 msgid "{instrumentName}, coming soon"
 msgstr "{instrumentName}, coming soon"
 
-#: src/components/level-display.tsx:147
+#: src/components/level-display.tsx:174
 msgid "{name}, {status}"
 msgstr "{name}, {status}"
 
-#: src/components/level-display.tsx:146
-msgid "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees."
-msgstr "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees."
+#: src/components/level-display.tsx:173
+msgid "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees. Active reference {reference}."
+msgstr "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees. Active reference {reference}."
 
 #: src/dashboard/instruments.ts:6
 msgid "Acceleration"
 msgstr "Acceleration"
 
-#: src/components/level-display.tsx:245
+#: src/components/level-display.tsx:39
+msgid "Active reference {reference}"
+msgstr "Active reference {reference}"
+
+#: src/components/level-display.tsx:272
 msgid "Back to dashboard"
 msgstr "Back to dashboard"
 
@@ -31,15 +35,11 @@ msgstr "Back to dashboard"
 msgid "Barometer"
 msgstr "Barometer"
 
+#: src/components/level-reference-plate.tsx:128
+msgid "Could not update the calibration."
+msgstr "Could not update the calibration."
+
 #: src/components/level-display.tsx:297
-msgid "Calibration"
-msgstr "Calibration"
-
-#: src/components/coming-soon-panel.tsx:25
-#~ msgid "Coming soon"
-#~ msgstr "Coming soon"
-
-#: src/components/level-display.tsx:270
 msgid "Degrees"
 msgstr "Degrees"
 
@@ -47,11 +47,7 @@ msgstr "Degrees"
 msgid "Gravity"
 msgstr "Gravity"
 
-#: src/components/level-display.tsx:225
-#~ msgid "Home"
-#~ msgstr "Home"
-
-#: src/components/level-display.tsx:36
+#: src/components/level-display.tsx:58
 msgid "Inclination: {tiltValue} degrees"
 msgstr "Inclination: {tiltValue} degrees"
 
@@ -63,7 +59,7 @@ msgstr "Level"
 msgid "Light"
 msgstr "Light"
 
-#: src/components/level-display.tsx:52
+#: src/components/level-display.tsx:74
 msgid "Live"
 msgstr "Live"
 
@@ -71,7 +67,15 @@ msgstr "Live"
 msgid "Magnetic"
 msgstr "Magnetic"
 
-#: src/components/level-display.tsx:50
+#: src/components/level-reference-plate.tsx:103
+msgid "Memory {slot} is empty"
+msgstr "Memory {slot} is empty"
+
+#: src/components/level-reference-plate.tsx:103
+msgid "Memory {slot}. Roll: {roll} degrees. Pitch: {pitch} degrees."
+msgstr "Memory {slot}. Roll: {roll} degrees. Pitch: {pitch} degrees."
+
+#: src/components/level-display.tsx:72
 msgid "Motion data unavailable"
 msgstr "Motion data unavailable"
 
@@ -79,7 +83,7 @@ msgstr "Motion data unavailable"
 msgid "NFC"
 msgstr "NFC"
 
-#: src/components/level-display.tsx:50
+#: src/components/level-display.tsx:72
 msgid "No sensor"
 msgstr "No sensor"
 
@@ -91,20 +95,31 @@ msgstr "Not installed"
 msgid "OFFLINE · AD-FREE · OPEN SOURCE"
 msgstr "OFFLINE · AD-FREE · OPEN SOURCE"
 
-#: src/components/level-display.tsx:35
+#: src/components/level-display.tsx:57
 msgid "Pitch: {pitchValue} degrees"
 msgstr "Pitch: {pitchValue} degrees"
 
-#: src/components/level-display.tsx:34
+#: src/components/level-reference-plate.tsx:102
+msgid "Recall saved reference"
+msgstr "Recall saved reference"
+
+#: src/components/level-display.tsx:56
 msgid "Roll: {rollValue} degrees"
 msgstr "Roll: {rollValue} degrees"
+
+#: src/components/level-reference-plate.tsx:101
+msgid "Save active reference"
+msgstr "Save active reference"
 
 #: src/app/index.tsx:31
 msgid "SENSOR PANEL · v0.1"
 msgstr "SENSOR PANEL · v0.1"
 
+#: src/components/level-reference-plate.tsx:75
+msgid "Set current tilt as zero"
+msgstr "Set current tilt as zero"
+
 #: src/components/coming-soon-panel.tsx:34
-#: src/components/level-display.tsx:297
 msgid "Soon"
 msgstr "Soon"
 
@@ -112,18 +127,30 @@ msgstr "Soon"
 msgid "Speed"
 msgstr "Speed"
 
-#: src/components/level-display.tsx:161
-msgid "TAP ▸ DETAILS"
-msgstr "TAP ▸ DETAILS"
+#: src/components/level-display.tsx:188
+msgid "TAP ▸ ZERO · MEM"
+msgstr "TAP ▸ ZERO · MEM"
+
+#: src/components/level-reference-plate.tsx:69
+msgid "TAP M · RECALL"
+msgstr "TAP M · RECALL"
 
 #: src/dashboard/instruments.ts:12
 msgid "Temperature"
 msgstr "Temperature"
 
-#: src/components/level-display.tsx:48
+#: src/components/level-display.tsx:70
 msgid "Use a smaller portrait display"
 msgstr "Use a smaller portrait display"
 
-#: src/components/level-display.tsx:45
+#: src/components/level-reference-plate.tsx:90
+msgid "Use the default zero"
+msgstr "Use the default zero"
+
+#: src/components/level-display.tsx:67
 msgid "Waiting for motion data"
 msgstr "Waiting for motion data"
+
+#: src/components/level-reference-plate.tsx:132
+msgid "ZERO stores current attitude as reference. Hold M to save it to a slot."
+msgstr "ZERO stores current attitude as reference. Hold M to save it to a slot."

@@ -1,7 +1,7 @@
-appId: host.exp.exponent
+appId: ${APP_ID}
 ---
 - stopApp
-- openLink: ${EXPO_GO_URL}
+- openLink: ${DASHBOARD_URL}
 - extendedWaitUntil:
     visible:
       id: level-panel
@@ -20,6 +20,20 @@ appId: host.exp.exponent
     text: ${LEVEL_STATUS}
 - assertNotVisible:
     id: level-detail-roll
+- scrollUntilVisible:
+    element:
+      id: level-zero
+    direction: DOWN
+- assertVisible:
+    id: level-zero
+    enabled: false
+- assertVisible:
+    id: level-clear
+    enabled: true
+- scrollUntilVisible:
+    element:
+      id: level-back
+    direction: UP
 - tapOn:
     id: level-back
 - assertVisible:
