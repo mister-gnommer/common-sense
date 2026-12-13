@@ -23,7 +23,7 @@ Use GPS/GLONASS to check your current speed.
 
 ### level
 
-Check if something is level. The dashboard shows live roll and pitch, two vials, and a mini scope. Tap the panel for a larger scope and overall inclination. Custom zero points and saved calibrations are coming soon.
+Check if something is level. The dashboard shows live roll and pitch, two vials, and a mini scope. Tap the panel for a larger scope and overall inclination. Press `ZERO` to set a custom zero, hold `M1`, `M2`, or `M3` to save it, and tap the slot to recall it. `CLR` returns to the default zero. Saved calibrations stay on the phone across app launches.
 
 ### acceleration
 
@@ -87,20 +87,21 @@ Take a peek at the temperature inside your phone. If it's doubling as a hand war
 
 ### local development
 
-Use Node.js 24 LTS (24.3 or later). Install dependencies, then run Expo and scan the QR code with a compatible Expo Go app on a phone on the same network.
+Use Node.js 24 LTS (24.3 or later) and the [Expo native build tools](https://docs.expo.dev/develop/development-builds/introduction/). The development build includes MMKV.
 
 ```sh
 npm ci
-npm start
+npm run i18n:compile
+npx expo run:android --device
 ```
 
-Run the local checks with `npm test`, `npm run lint` (Biome), `npm run typecheck`, and `npm run i18n:check`.
+Use `npx expo run:ios --device` for iOS. After the development build is installed, use `npm start` for JavaScript changes. Run the local checks with `npm test`, `npm run lint` (Biome), `npm run typecheck`, and `npm run i18n:check`.
 
 When editing translations, run `npm run i18n:extract`, update the `.po` catalogs, and run `npm run i18n:check` to check sync and Polish coverage. `npm run i18n:compile` generates the bundled catalogs. Start and typecheck run this step automatically.
 
 #### End-to-end tests
 
-With `adb` and `maestro` on your PATH, connect an Android device with USB debugging enabled and Expo Go installed, then run `npm run test:maestro`.
+With `adb` and `maestro` on your PATH, install the development build on an Android test device or emulator and run `npm run test:maestro`.
 
 ### Polish copy
 

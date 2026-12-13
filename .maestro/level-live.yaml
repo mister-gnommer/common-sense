@@ -1,14 +1,14 @@
-appId: host.exp.exponent
+appId: ${APP_ID}
 ---
 - stopApp
-- openLink: ${EXPO_GO_URL}
+- openLink: ${DASHBOARD_URL}
 - extendedWaitUntil:
     visible:
       id: level-panel
     timeout: 45000
 - assertVisible:
     id: level-panel
-    text: '(Level, Live[.] Roll: [+]6[.]0 degrees[.] Pitch: −2[.]0 degrees[.]|Poziomica, Na zywo[.] Przechylenie boczne: [+]6,0 stopni[.] Pochylenie: −2,0 stopni[.])'
+    text: '(Level, Live[.] Roll: [+]6[.]0 degrees[.] Pitch: −2[.]0 degrees[.] Active reference DEF[.]|Poziomica, Na zywo[.] Przechylenie boczne: [+]6,0 stopni[.] Pochylenie: −2,0 stopni[.] Aktywne odniesienie DEF[.])'
 - tapOn:
     id: level-panel
     repeat: 2
@@ -30,4 +30,4 @@ appId: host.exp.exponent
 - back
 - assertVisible:
     id: level-panel
-    text: '(Level, Live[.] Roll: [+]6[.]0 degrees[.] Pitch: −2[.]0 degrees[.]|Poziomica, Na zywo[.] Przechylenie boczne: [+]6,0 stopni[.] Pochylenie: −2,0 stopni[.])'
+    text: '(Level, Live[.] Roll: [+]6[.]0 degrees[.] Pitch: −2[.]0 degrees[.] Active reference DEF[.]|Poziomica, Na zywo[.] Przechylenie boczne: [+]6,0 stopni[.] Pochylenie: −2,0 stopni[.] Aktywne odniesienie DEF[.])'

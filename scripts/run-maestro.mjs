@@ -1,12 +1,18 @@
 import { execFileSync, spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
+import appConfig from '../app.json' with { type: 'json' };
+
 const expoCli = fileURLToPath(import.meta.resolve('expo/bin/cli'));
+const appId = appConfig.expo.android.package;
+const scheme = appConfig.expo.scheme;
+const testRun = randomUUID();
 const fixtures = [
-  { fixture: 'live', flows: ['level-live', 'level-direct'] },
+  { fixture: 'live', flows: ['level-live', 'level-direct', 'level-calibration'] },
   { fixture: 'waiting', flows: ['level-status'], status: '(Waiting for motion data|Oczekiwanie na dane o ruchu)' },
   { fixture: 'unavailable', flows: ['level-status'], status: '(Motion data unavailable|Brak danych o ruchu)' },
 ];
@@ -67,13 +73,25 @@ async function runFixture(device, { fixture, flows, status }) {
   let metro;
   try {
     console.log(`\nRunning Level with the ${fixture} fixture`);
-    metro = start(process.execPath, [expoCli, 'start', '--go', '--localhost', '--port', String(port)], {
+    metro = start(process.execPath, [expoCli, 'start', '--dev-client', '--localhost', '--port', String(port)], {
       ...process.env,
       CI: '1',
       EXPO_PUBLIC_LEVEL_FIXTURE: fixture,
+      EXPO_PUBLIC_LEVEL_TEST_RUN: testRun,
     });
     await waitForMetro(metro.child, port);
-    const parameters = ['-e', `EXPO_GO_URL=exp://127.0.0.1:${port}`];
+    // SDK 58 forwards the route to Expo Router after stripping the launcher parameters.
+    const launch = new URLSearchParams({
+      __expo_url: `http://127.0.0.1:${port}`,
+      __expo_disable_onboarding: '1',
+      __expo_disable_fab: '1',
+      __expo_disable_auto_launch: '1',
+    });
+    const parameters = [
+      '-e', `APP_ID=${appId}`,
+      '-e', `DASHBOARD_URL=${scheme}://?${launch}`,
+      '-e', `LEVEL_URL=${scheme}://level?${launch}`,
+    ];
     if (status) {
       parameters.push('-e', `LEVEL_STATUS=${status}`);
     }
@@ -110,9 +128,9 @@ try {
       cause: error,
     });
   }
-  const packages = adb('-s', device, 'shell', 'pm', 'list', 'packages', 'host.exp.exponent');
-  if (!packages.split(/\r?\n/).includes('package:host.exp.exponent')) {
-    throw new Error('Install compatible Expo Go on the selected Android device.');
+  const packages = adb('-s', device, 'shell', 'pm', 'list', 'packages', '--user', 'current', appId);
+  if (!packages.split(/\r?\n/).includes(`package:${appId}`)) {
+    throw new Error(`Install the Common Sense development build (${appId}) on the selected Android device.`);
   }
 
   for (const fixture of fixtures) {

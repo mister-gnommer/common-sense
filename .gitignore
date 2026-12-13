@@ -5,3 +5,5 @@ node_modules/
 dist/
 expo-env.d.ts
 /src/locales/*/messages.ts
+/android/
+/ios/
