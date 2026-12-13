@@ -14,6 +14,10 @@ Some panels give you more options when you tap them. For the others, everything 
 > [!NOTE]
 > We all know someone who says, "Buy me my favourite candy if the shop has it." Well, of course. The same goes for your phone. A panel can only show a reading if your phone has the sensor it needs.
 
+### level
+
+Use your phone as a spirit level, only better. Tap panel to access additional features, including custom ZERO.
+
 ### speed
 
 > [!NOTE]
@@ -74,6 +78,11 @@ Check how strong gravity is where you are.
 
 Take a peek at the temperature inside your phone. If it's doubling as a hand warmer, something might be wrong.
 
+### volume
+
+> [!NOTE]
+> are your pipes too loud?
+
 ## boring tech details
 
 ### stack
@@ -111,8 +120,4 @@ Polish translations use plain Latin letters in place of diacritics (for example,
 
 The first milestone is a working Level tool with zeroing, saved calibrations, and tests. The [design handoff](docs/common-sense-design/README.md) is the approved visual baseline.
 
-Planned OpenSpec changes
 
-1. `scaffold-mobile-app` — Set up React Native, Expo Router, Uniwind, and Lingui. Done when the dashboard shell opens in portrait on a physical phone, using Expo Go or another native run method.
-2. `add-level-panel` — Add the dashboard tile and detail screen, show live tilt, and handle unavailable sensor data. Check readings on a real phone and use Maestro to verify the navigation flow.
-3. `save-level-calibrations` — Let users set, save, and recall a zero point. Add Zustand and MMKV here, and verify with Maestro that a saved calibration can be recalled after relaunch.
