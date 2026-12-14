@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+---
+- stopApp
+- openLink: ${DASHBOARD_URL}
+- extendedWaitUntil:
+    visible:
+      id: speed-panel
+      text: '(Speed, Live[.] Current speed: 36 kilometres per hour[.] Maximum: 72 kilometres per hour[.] Average: 36 kilometres per hour[.] Fix accuracy: plus or minus 9 metres[.]( Speed increasing[.])?|Predkosc, Na zywo[.] Aktualna predkosc: 36 kilometrow na godzine[.] Maksymalna: 72 kilometrow na godzine[.] Srednia: 36 kilometrow na godzine[.] Dokladnosc pozycji: plus minus 9 metrow[.]( Predkosc rosnie[.])?)'
+    timeout: 45000
+- tapOn:
+    id: speed-panel
+- assertNotVisible:
+    id: speed-permission
+- assertVisible:
+    id: level-panel
+- assertVisible:
+    text: '(Acceleration, coming soon|Przyspieszenie, wkrotce)'
+- tapOn:
+    id: level-panel
+- assertVisible:
+    id: level-detail-heading
+- back
+- extendedWaitUntil:
+    visible:
+      id: speed-panel
+      text: '(Speed, Live[.].*|Predkosc, Na zywo[.].*)'
+    timeout: 45000

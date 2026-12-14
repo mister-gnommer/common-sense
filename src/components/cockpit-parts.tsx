@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { StyleSheet, Text, View, type ViewProps } from 'react-native';
-import Svg, { Circle, Defs, Line, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, Line, LinearGradient, Pattern, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 const plateColors = ['#454b50', '#30353a', '#272b2f'];
 const coverColors = ['#2a2f33', '#1f2326'];
@@ -100,6 +100,42 @@ export function Stencil({ label }: { label: string }) {
     <Text className="font-display text-[11px] leading-[13px] tracking-[2.2px] text-stencil" style={styles.stencil}>
       {label}
     </Text>
+  );
+}
+
+/** Puts the grounded-instrument placard over the surrounding display's striped glass. */
+export function InopPlacard({ label, testID }: { label: string; testID?: string }): React.JSX.Element {
+  const stripe = useId().replace(/:/g, '');
+  return (
+    <>
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        pointerEvents="none"
+        style={StyleSheet.absoluteFill}
+      >
+        <Svg width="100%" height="100%">
+          <Defs>
+            <Pattern id={stripe} width={12} height={12} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <Rect width={6} height={12} fill="#15191b" />
+            </Pattern>
+          </Defs>
+          <Rect width="100%" height="100%" fill={`url(#${stripe})`} />
+        </Svg>
+      </View>
+      <View className="-rotate-[4deg] items-center gap-1 rounded-[2px] bg-level-placard px-3.5 py-1.5">
+        <Text
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+          className="font-display text-base tracking-[3.2px] text-level-placard-ink"
+        >
+          INOP
+        </Text>
+        <Text accessibilityLiveRegion="polite" testID={testID} className="text-center font-instrument text-[9px] uppercase tracking-[1px] text-level-placard-ink">
+          {label}
+        </Text>
+      </View>
+    </>
   );
 }
 

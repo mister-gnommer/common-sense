@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+- stopApp
+- openLink: ${DASHBOARD_URL}
+- extendedWaitUntil:
+    visible:
+      id: speed-panel
+      text: '(Speed, Location is off|Predkosc, Lokalizacja wylaczona)'
+    timeout: 45000
+- assertNotVisible:
+    id: speed-permission

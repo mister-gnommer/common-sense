@@ -7,6 +7,17 @@
     "orientation": "portrait",
     "android": { "package": "io.github.mistergnommer.commonsense" },
     "ios": { "bundleIdentifier": "io.github.mistergnommer.commonsense" },
-    "plugins": ["expo-router"]
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to use location to show your speed.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "locationFullAccuracyPermission": false
+        }
+      ]
+    ]
   }
 }
