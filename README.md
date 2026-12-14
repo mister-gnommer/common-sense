@@ -112,6 +112,8 @@ When editing translations, run `npm run i18n:extract`, update the `.po` catalogs
 
 With `adb` and `maestro` on your PATH, install the development build on an Android test device or emulator and run `npm run test:maestro`.
 
+The runner prints timings and the local directory for JUnit reports and detailed logs.
+
 ### Polish copy
 
 Polish translations use plain Latin letters in place of diacritics (for example, `ą` → `a`, `ć` → `c`, `ł` → `l`, `ó` → `o`). This keeps the cockpit typography consistent with the bundled B612 fonts, which lack several Polish glyphs.
