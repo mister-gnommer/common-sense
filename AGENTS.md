@@ -14,7 +14,7 @@
 - Check the installed Expo SDK and read its version-matched docs before using Expo, EAS, or React Native APIs.
 - Use Expo Router for navigation. Keep components and sensor logic outside the route directory.
 - Configure generated native projects through Expo app config and config plugins.
-- Use predictable sensor readings in Maestro to test navigation and calibration recall. Verify real sensor behavior on a phone.
+- Use predictable sensor readings in Maestro to test navigation and calibration recall. Verify real sensor behavior on a physical Android phone. The maintainer has no iOS device. Physical iOS testing is optional when a device is available.
 
 ## OpenSpec workflow
 
