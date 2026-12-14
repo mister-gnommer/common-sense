@@ -1,4 +1,5 @@
 export const SPEED_FIX_MAX_AGE_MS = 10_000;
+const MPS_TO_KPH = 3.6;
 
 export type SpeedSample = {
   timestamp: number;
@@ -33,7 +34,7 @@ export function readSpeedFix(sample: SpeedSample, now: number, lastTimestamp: nu
   if (typeof sample.speed !== 'number' || sample.speed < 0) {
     return null;
   }
-  const speed = sample.speed * 3.6;
+  const speed = sample.speed * MPS_TO_KPH;
   if (!Number.isFinite(speed)) {
     return null;
   }

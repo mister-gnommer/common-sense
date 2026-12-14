@@ -11,16 +11,16 @@ msgstr ""
 msgid "{instrumentName}, coming soon"
 msgstr "{instrumentName}, coming soon"
 
-#: src/components/speed-panel.tsx:152
+#: src/components/speed-panel.tsx:162
 msgid "{label}. {action}"
 msgstr "{label}. {action}"
 
 #: src/components/level-display.tsx:143
-#: src/components/speed-panel.tsx:97
+#: src/components/speed-panel.tsx:100
 msgid "{name}, {status}"
 msgstr "{name}, {status}"
 
-#: src/components/speed-panel.tsx:103
+#: src/components/speed-panel.tsx:107
 msgid "{name}, {status}. Current speed: {currentText} kilometres per hour. Maximum: {maximumText} kilometres per hour. Average: {averageText} kilometres per hour."
 msgstr "{name}, {status}. Current speed: {currentText} kilometres per hour. Maximum: {maximumText} kilometres per hour. Average: {averageText} kilometres per hour."
 
@@ -52,11 +52,11 @@ msgstr "Could not update the calibration."
 msgid "Degrees"
 msgstr "Degrees"
 
-#: src/components/speed-panel.tsx:116
+#: src/components/speed-panel.tsx:126
 msgid "Enable location"
 msgstr "Enable location"
 
-#: src/components/speed-panel.tsx:106
+#: src/components/speed-panel.tsx:110
 msgid "Fix accuracy: plus or minus {accuracyText} metres."
 msgstr "Fix accuracy: plus or minus {accuracyText} metres."
 
@@ -77,11 +77,11 @@ msgid "Light"
 msgstr "Light"
 
 #: src/components/level-display.tsx:73
-#: src/components/speed-panel.tsx:82
+#: src/components/speed-panel.tsx:89
 msgid "Live"
 msgstr "Live"
 
-#: src/components/speed-panel.tsx:85
+#: src/components/speed-panel.tsx:93
 msgid "Location is off"
 msgstr "Location is off"
 
@@ -105,12 +105,12 @@ msgstr "Motion data unavailable"
 msgid "NFC"
 msgstr "NFC"
 
-#: src/components/speed-panel.tsx:80
+#: src/components/speed-panel.tsx:83
 msgid "No permission"
 msgstr "No permission"
 
 #: src/components/level-display.tsx:71
-#: src/components/speed-panel.tsx:87
+#: src/components/speed-panel.tsx:95
 msgid "No sensor"
 msgstr "No sensor"
 
@@ -122,7 +122,7 @@ msgstr "Not installed"
 msgid "OFFLINE · AD-FREE · OPEN SOURCE"
 msgstr "OFFLINE · AD-FREE · OPEN SOURCE"
 
-#: src/components/speed-panel.tsx:121
+#: src/components/speed-panel.tsx:131
 msgid "Open app settings"
 msgstr "Open app settings"
 
@@ -134,7 +134,7 @@ msgstr "Pitch: {pitchValue} degrees"
 msgid "Recall saved reference"
 msgstr "Recall saved reference"
 
-#: src/components/speed-panel.tsx:119
+#: src/components/speed-panel.tsx:129
 msgid "Retry location permission"
 msgstr "Retry location permission"
 
@@ -158,19 +158,20 @@ msgstr "Set current tilt as zero"
 msgid "Soon"
 msgstr "Soon"
 
+#: src/components/speed-panel.tsx:79
 #: src/dashboard/instruments.ts:5
 msgid "Speed"
 msgstr "Speed"
 
-#: src/components/speed-panel.tsx:111
+#: src/components/speed-panel.tsx:115
 msgid "Speed decreasing."
 msgstr "Speed decreasing."
 
-#: src/components/speed-panel.tsx:109
+#: src/components/speed-panel.tsx:113
 msgid "Speed increasing."
 msgstr "Speed increasing."
 
-#: src/components/speed-panel.tsx:87
+#: src/components/speed-panel.tsx:95
 msgid "Speed unavailable"
 msgstr "Speed unavailable"
 
@@ -194,7 +195,7 @@ msgstr "Use a smaller portrait display"
 msgid "Use the default zero"
 msgstr "Use the default zero"
 
-#: src/components/speed-panel.tsx:81
+#: src/components/speed-panel.tsx:86
 msgid "Waiting for a speed fix"
 msgstr "Waiting for a speed fix"
 

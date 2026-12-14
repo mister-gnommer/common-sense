@@ -3,7 +3,7 @@ import { useId } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import Svg, { ClipPath, Defs, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 
-import { instrumentNames, instrumentUnits } from '../dashboard/instruments';
+import { instrumentUnits } from '../dashboard/instruments';
 import { speedTapeCenter, speedTapeTicks } from '../speed/presentation';
 import { formatSpeedNumber, type SpeedReading } from '../speed/reading';
 import type { SpeedState } from '../speed/session';
@@ -16,7 +16,7 @@ const stencilColor = '#ece9df';
 
 /** Ports the handoff tape with a fixed pointer and a clipped moving scale. */
 function SpeedTape({ reading }: { reading: SpeedReading }): React.JSX.Element {
-  const tape = useId().replace(/:/g, '');
+  const clipPathId = useId().replace(/:/g, '');
   const speed = formatSpeedNumber(reading.speed);
   const readouts = [
     { label: 'MAX', value: formatSpeedNumber(reading.maximum), y: 20, color: stencilColor },
@@ -32,12 +32,12 @@ function SpeedTape({ reading }: { reading: SpeedReading }): React.JSX.Element {
       importantForAccessibility="no-hide-descendants"
     >
       <Defs>
-        <ClipPath id={tape}>
+        <ClipPath id={clipPathId}>
           <Rect x={8} y={4} width={54} height={112} rx={3} />
         </ClipPath>
       </Defs>
       <Rect x={8} y={4} width={54} height={112} rx={3} fill="#151a1c" />
-      <G clipPath={`url(#${tape})`}>
+      <G clipPath={`url(#${clipPathId})`}>
         {speedTapeTicks(reading.speed).map(({ value, y, major }) => (
           <G key={value}>
             <Line x1={major ? 50 : 56} y1={y} x2={62} y2={y} stroke={stencilColor} strokeWidth={1.2} />
@@ -73,45 +73,55 @@ function SpeedTape({ reading }: { reading: SpeedReading }): React.JSX.Element {
   );
 }
 
-/** Shares the status wording between the placard and its accessible label. */
-function useSpeedStatus(state: SpeedState): string {
+/** Localizes the displayed status and the complete accessible reading. */
+function useSpeedLabels(state: SpeedState): { statusLabel: string; accessibilityLabel: string } {
   const { t } = useLingui();
+  const name = t`Speed`;
+  let status: string;
   switch (state.status) {
-    case 'permission': return t`No permission`;
-    case 'waiting': return t`Waiting for a speed fix`;
-    case 'live': return t`Live`;
+    case 'permission':
+      status = t`No permission`;
+      break;
+    case 'waiting':
+      status = t`Waiting for a speed fix`;
+      break;
+    case 'live':
+      status = t`Live`;
+      break;
     case 'unavailable':
       if (state.reason === 'location-disabled') {
-        return t`Location is off`;
+        status = t`Location is off`;
+      } else {
+        status = state.reason === 'no-location' ? t`No sensor` : t`Speed unavailable`;
       }
-      return state.reason === 'no-location' ? t`No sensor` : t`Speed unavailable`;
   }
+
+  if (state.status !== 'live') {
+    return { statusLabel: status, accessibilityLabel: t`${name}, ${status}` };
+  }
+
+  const { speed, maximum, average, accuracy, trend } = state.reading;
+  const currentText = formatSpeedNumber(speed);
+  const maximumText = formatSpeedNumber(maximum);
+  const averageText = formatSpeedNumber(average);
+  let accessibilityLabel = t`${name}, ${status}. Current speed: ${currentText} kilometres per hour. Maximum: ${maximumText} kilometres per hour. Average: ${averageText} kilometres per hour.`;
+  if (accuracy !== null) {
+    const accuracyText = formatSpeedNumber(accuracy);
+    accessibilityLabel += ` ${t`Fix accuracy: plus or minus ${accuracyText} metres.`}`;
+  }
+  if (trend === 'up') {
+    accessibilityLabel += ` ${t`Speed increasing.`}`;
+  } else if (trend === 'down') {
+    accessibilityLabel += ` ${t`Speed decreasing.`}`;
+  }
+  return { statusLabel: status, accessibilityLabel };
 }
 
 /** Keeps the permission action separate from the read-only gauge in the accessibility tree. */
 export function SpeedPanel(): React.JSX.Element {
   const { state, requestAccess } = useSpeedReading();
-  const { i18n, t } = useLingui();
-  const name = i18n._(instrumentNames.SPD);
-  const status = useSpeedStatus(state);
-  let label = t`${name}, ${status}`;
-  if (state.status === 'live') {
-    const { speed, maximum, average, accuracy, trend } = state.reading;
-    const currentText = formatSpeedNumber(speed);
-    const maximumText = formatSpeedNumber(maximum);
-    const averageText = formatSpeedNumber(average);
-    label = t`${name}, ${status}. Current speed: ${currentText} kilometres per hour. Maximum: ${maximumText} kilometres per hour. Average: ${averageText} kilometres per hour.`;
-    if (accuracy !== null) {
-      const accuracyText = formatSpeedNumber(accuracy);
-      label += ` ${t`Fix accuracy: plus or minus ${accuracyText} metres.`}`;
-    }
-    if (trend === 'up') {
-      label += ` ${t`Speed increasing.`}`;
-    } else if (trend === 'down') {
-      label += ` ${t`Speed decreasing.`}`;
-    }
-  }
-
+  const { t } = useLingui();
+  const { statusLabel, accessibilityLabel: label } = useSpeedLabels(state);
   const needsPermission = state.status === 'permission';
   let action = t`Enable location`;
   if (needsPermission) {
@@ -140,13 +150,13 @@ export function SpeedPanel(): React.JSX.Element {
             accessibilityLiveRegion="polite"
             className="mx-2 rounded-sm border border-level-reference px-2 py-1.5 text-center font-instrument text-[10px] uppercase tracking-[1px] text-level-reference"
           >
-            {status}
+            {statusLabel}
           </Text>
         )}
-        {state.status === 'unavailable' && <InopPlacard label={status} />}
+        {state.status === 'unavailable' && <InopPlacard label={statusLabel} />}
         {needsPermission && (
           <View className="min-h-0 flex-1 items-center justify-center gap-1 self-stretch px-1">
-            {state.action !== 'enable' && <InopPlacard label={status} />}
+            {state.action !== 'enable' && <InopPlacard label={statusLabel} />}
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={t`${label}. ${action}`}
