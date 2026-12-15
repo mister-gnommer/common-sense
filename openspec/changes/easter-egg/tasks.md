@@ -21,4 +21,4 @@
 
 - [ ] 4.1 Run `npm test`, `npm run lint`, `npm run typecheck`, `npm run i18n:check`, and the existing Android Maestro suite for Level navigation and calibration regressions.
 - [ ] 4.2 Cold-launch installed iOS and Android builds with packaged JavaScript and assets, networking off, and Metro stopped. Verify the full reveal and return, and record any phone checks still pending for lack of a build or device.
-- [ ] 4.3 Document the footer gesture in the public README and verify that it and the draft review instructions in `design.md` reproduce the interaction in the bundled build.
+- [ ] 4.3 Verify that the draft App Review instructions in `design.md` reproduce the footer gesture and return in the bundled build.

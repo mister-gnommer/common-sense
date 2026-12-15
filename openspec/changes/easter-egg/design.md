@@ -49,6 +49,6 @@ Footwell state is local to the mounted home screen. Existing installations need 
 
 ## Release Notes
 
-Document the non-obvious footer gesture in the public README. Use the draft below in TestFlight App Review information for an external beta or in Notes for Review for an App Store submission. [TestFlight test information](https://developer.apple.com/help/app-store-connect/test-a-beta-version/provide-test-information/) · [App Review Guidelines, sections 2.3.1 and 2.5.19](https://developer.apple.com/app-store/review/guidelines/)
+Keep the footer gesture out of the public README. Use the draft below in TestFlight App Review information for an external beta or in Notes for Review for an App Store submission. [TestFlight test information](https://developer.apple.com/help/app-store-connect/test-a-beta-version/provide-test-information/) · [App Review Guidelines, sections 2.3.1 and 2.5.19](https://developer.apple.com/app-store/review/guidelines/)
 
 Draft for review. Open the dashboard, scroll to the `OFFLINE · AD-FREE · OPEN SOURCE` footer if needed, and let scrolling settle. With the footer fully visible, drag upward from it by at least half the usable screen height and release. A decorative pilot's footwell appears. With Reduce Motion off, tilt the phone left or right to move the pedals. With Reduce Motion on, the pedals stay still and `LACE` stays lit. Tap `HOM` or swipe down to return.

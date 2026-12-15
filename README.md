@@ -80,10 +80,6 @@ Take a peek at the temperature inside your phone. If it's doubling as a hand war
 > [!NOTE]
 > are your pipes too loud?
 
-### cockpit footwell
-
-Scroll to the `OFFLINE · AD-FREE · OPEN SOURCE` footer if needed and let the dashboard settle. With the footer fully visible, drag it upward by at least half the usable screen height and release. Tilt your phone to move the rudder pedals. Tap `HOM`, swipe down, or press Android Back to return to the dashboard.
-
 ## boring tech details
 
 ### stack

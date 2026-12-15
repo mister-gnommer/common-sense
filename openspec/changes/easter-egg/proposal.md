@@ -9,7 +9,7 @@ Give the App Store beta a hidden cockpit detail. Lifting the sensor dashboard re
 - Let an upward pull from the existing dashboard footer lift the panel and reveal the access placard. A long pull or quick flick opens the footwell. A shorter pull settles back to the dashboard.
 - Preserve the handoff's cables, legs, sneakers, pedals, and marked floor. The peek shows the beta's actual dashboard, and the footwell has a single `HOM` key.
 - Use phone roll to steer the pedals. Let users close the scene with `HOM`, a downward swipe, or Android Back. Respect Reduce Motion and support English and Polish.
-- Document the footer gesture in the public README and provide the steps to open and close the footwell in the applicable TestFlight or App Store review information.
+- Keep the footer gesture out of the public README and provide the steps to open and close the footwell in the applicable TestFlight or App Store review information.
 
 ## Capabilities
 
