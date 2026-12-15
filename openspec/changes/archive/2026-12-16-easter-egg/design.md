@@ -41,11 +41,15 @@ Footwell state is local to the mounted home screen. Existing installations need 
 
 - Expo SDK 58.1.2's bundled dependency manifest matches the pinned Gesture Handler, Reanimated, Worklets, and Haptics versions. Expo's live compatibility check reports updates for the existing Expo and Expo Router pins.
 - The gesture boundary and interruption tests, roll direction and clamping tests, and controlled Level sensor stall test passed. Lint, typecheck, Lingui sync and Polish coverage, and OpenSpec validation passed. Expo exported production JavaScript and bundled assets for Android and iOS.
-- Visual verification is pending on compact and reference-size phones. Compare the quarter-height peek and the static footwell with the handoff previews. The implementation uses the shipped dashboard in the peek and a compact lower-right plate with only `HOM`.
-- Before integration with Speed, a fresh Android development build installed on a Samsung Galaxy A55 running Android 17. All five Maestro flows passed, covering Level navigation, calibration recall after relaunch, and motion data status.
-- The maintainer confirmed the Easter egg opened during a manual check on Android.
-- Current `main` adds live Speed to the dashboard. Speed pauses while the footwell fully covers the dashboard and resumes when the dashboard reappears. The merged build needs a device run of the expanded Maestro suite.
-- Access to a signed iPhone build and device remains unconfirmed. Phone checks remain open for iOS development installation, system gestures, reveal and return, scroll and `M2` preservation, haptics, screen readers in both locales, live roll and the unavailable fixture, Reduce Motion, offline cold launches, and the README and review instructions.
+- On 2026-12-15, the merged Android development build (`7f8aa1f`) installed on a Samsung Galaxy A55 running Android 17. All eight Maestro flows passed, covering Level navigation, calibration recall after relaunch, both Level sensor states, and Speed's live, permission, and unavailable states.
+- The maintainer passed the manual checks on the merged Android development build. These covered the short peek, full reveal, haptics, left and right pedal response, return with `HOM`, swipe and Back, Reduce Motion, and TalkBack in Polish. The dashboard returned to its prior scroll position with `M2` still selected, and the Level tile opened as usual.
+- The maintainer cold-launched the packaged Android release on the Galaxy A55 on 2026-12-15 with networking off and Metro stopped. The footer gesture and `HOM` instructions reproduced the reveal and return offline.
+- Compared the Android peek and static footwell to the handoff previews at the Galaxy's native size and with a 320 dp wide viewport. The peek uses the live dashboard. The static scene retains the handoff artwork, with side margins on the compact viewport and a lower-right plate containing only `HOM`.
+- A drag from the partly visible footer finished scrolling on the compact viewport. A short pull exposed the peek and returned on release on both layouts. Android Home took priority at the bottom edge.
+- Android Back canceled entry, overlapping Back presses settled at the dashboard, and Back from the settled dashboard went to the launcher. Navigating to Level canceled the pull. After backgrounding, an unaccepted pull returned to the dashboard, an accepted open settled at the footwell, and an accepted close settled at the dashboard.
+- With the unavailable Level fixture, the footwell opened, animated, and returned to the unavailable tile. Enabling Reduce Motion while the packaged scene was open stopped the movement, kept `LACE` lit, and made `HOM` return immediately without relaunching.
+- The compact `HOM` target measured about 76 × 58 dp, and the Android accessibility tree exposed the English heading and close label. The maintainer verified Polish TalkBack.
+- Speed pauses while the footwell fully covers the dashboard and resumes when the dashboard reappears.
 
 ## Release Notes
 
