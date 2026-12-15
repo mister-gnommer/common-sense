@@ -9,7 +9,7 @@
 
 ## 2. Footwell scene
 
-- [ ] 2.1 Port the peek and footwell source geometry and reuse the cockpit styling and Korry key presentation for `HOM`. Compare a quarter-height peek and a static footwell pose at compact and reference-size portrait layouts to both handoff previews. Record differences or any pending visual verification.
+- [x] 2.1 Port the peek and footwell source geometry and reuse the cockpit styling and Korry key presentation for `HOM`. Compare a quarter-height peek and a static footwell pose at compact and reference-size portrait layouts to both handoff previews. Record differences or any pending visual verification.
 - [ ] 2.2 Localize the scene text and accessibility labels through Lingui. Run `npm run i18n:check`. Verify the `HOM` target remains at least 44 × 44 dp on a compact phone and check screen reader behavior in English and Polish.
 
 ## 3. Motion

@@ -11,11 +11,11 @@ msgstr ""
 msgid "{instrumentName}, coming soon"
 msgstr "{instrumentName}, coming soon"
 
-#: src/components/level-display.tsx:174
+#: src/components/level-display.tsx:173
 msgid "{name}, {status}"
 msgstr "{name}, {status}"
 
-#: src/components/level-display.tsx:173
+#: src/components/level-display.tsx:172
 msgid "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees. Active reference {reference}."
 msgstr "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees. Active reference {reference}."
 
@@ -23,7 +23,11 @@ msgstr "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees. Active r
 msgid "Acceleration"
 msgstr "Acceleration"
 
-#: src/components/level-display.tsx:39
+#: src/footwell/peek.tsx:49
+msgid "ACCESS PANEL 12A"
+msgstr "ACCESS PANEL 12A"
+
+#: src/components/level-display.tsx:37
 msgid "Active reference {reference}"
 msgstr "Active reference {reference}"
 
@@ -35,7 +39,19 @@ msgstr "Back to dashboard"
 msgid "Barometer"
 msgstr "Barometer"
 
-#: src/components/level-reference-plate.tsx:128
+#: src/footwell/footwell.tsx:158
+msgid "CLOSE"
+msgstr "CLOSE"
+
+#: src/footwell/footwell.tsx:158
+msgid "Close footwell and return to dashboard"
+msgstr "Close footwell and return to dashboard"
+
+#: src/footwell/footwell.tsx:148
+msgid "Cockpit footwell"
+msgstr "Cockpit footwell"
+
+#: src/components/level-reference-plate.tsx:87
 msgid "Could not update the calibration."
 msgstr "Could not update the calibration."
 
@@ -43,11 +59,19 @@ msgstr "Could not update the calibration."
 msgid "Degrees"
 msgstr "Degrees"
 
+#: src/footwell/peek.tsx:50
+msgid "DO NOT OPEN"
+msgstr "DO NOT OPEN"
+
+#: src/footwell/footwell.tsx:149
+msgid "FWD FOOTWELL"
+msgstr "FWD FOOTWELL"
+
 #: src/dashboard/instruments.ts:9
 msgid "Gravity"
 msgstr "Gravity"
 
-#: src/components/level-display.tsx:58
+#: src/components/level-display.tsx:56
 msgid "Inclination: {tiltValue} degrees"
 msgstr "Inclination: {tiltValue} degrees"
 
@@ -59,7 +83,7 @@ msgstr "Level"
 msgid "Light"
 msgstr "Light"
 
-#: src/components/level-display.tsx:74
+#: src/components/level-display.tsx:72
 msgid "Live"
 msgstr "Live"
 
@@ -67,15 +91,15 @@ msgstr "Live"
 msgid "Magnetic"
 msgstr "Magnetic"
 
-#: src/components/level-reference-plate.tsx:103
+#: src/components/level-reference-plate.tsx:62
 msgid "Memory {slot} is empty"
 msgstr "Memory {slot} is empty"
 
-#: src/components/level-reference-plate.tsx:103
+#: src/components/level-reference-plate.tsx:62
 msgid "Memory {slot}. Roll: {roll} degrees. Pitch: {pitch} degrees."
 msgstr "Memory {slot}. Roll: {roll} degrees. Pitch: {pitch} degrees."
 
-#: src/components/level-display.tsx:72
+#: src/components/level-display.tsx:70
 msgid "Motion data unavailable"
 msgstr "Motion data unavailable"
 
@@ -83,39 +107,47 @@ msgstr "Motion data unavailable"
 msgid "NFC"
 msgstr "NFC"
 
-#: src/components/level-display.tsx:72
+#: src/components/level-display.tsx:70
 msgid "No sensor"
 msgstr "No sensor"
+
+#: src/footwell/footwell.tsx:133
+msgid "NO STEP"
+msgstr "NO STEP"
 
 #: src/components/coming-soon-panel.tsx:34
 msgid "Not installed"
 msgstr "Not installed"
 
-#: src/app/index.tsx:47
+#: src/dashboard/dashboard.tsx:132
 msgid "OFFLINE · AD-FREE · OPEN SOURCE"
 msgstr "OFFLINE · AD-FREE · OPEN SOURCE"
 
-#: src/components/level-display.tsx:57
+#: src/footwell/footwell.tsx:150
+msgid "PANEL 12A · OPEN"
+msgstr "PANEL 12A · OPEN"
+
+#: src/components/level-display.tsx:55
 msgid "Pitch: {pitchValue} degrees"
 msgstr "Pitch: {pitchValue} degrees"
 
-#: src/components/level-reference-plate.tsx:102
+#: src/components/level-reference-plate.tsx:61
 msgid "Recall saved reference"
 msgstr "Recall saved reference"
 
-#: src/components/level-display.tsx:56
+#: src/components/level-display.tsx:54
 msgid "Roll: {rollValue} degrees"
 msgstr "Roll: {rollValue} degrees"
 
-#: src/components/level-reference-plate.tsx:101
+#: src/components/level-reference-plate.tsx:60
 msgid "Save active reference"
 msgstr "Save active reference"
 
-#: src/app/index.tsx:31
+#: src/dashboard/dashboard.tsx:119
 msgid "SENSOR PANEL · v0.1"
 msgstr "SENSOR PANEL · v0.1"
 
-#: src/components/level-reference-plate.tsx:75
+#: src/components/level-reference-plate.tsx:34
 msgid "Set current tilt as zero"
 msgstr "Set current tilt as zero"
 
@@ -127,11 +159,11 @@ msgstr "Soon"
 msgid "Speed"
 msgstr "Speed"
 
-#: src/components/level-display.tsx:188
+#: src/components/level-display.tsx:187
 msgid "TAP ▸ ZERO · MEM"
 msgstr "TAP ▸ ZERO · MEM"
 
-#: src/components/level-reference-plate.tsx:69
+#: src/components/level-reference-plate.tsx:28
 msgid "TAP M · RECALL"
 msgstr "TAP M · RECALL"
 
@@ -139,18 +171,22 @@ msgstr "TAP M · RECALL"
 msgid "Temperature"
 msgstr "Temperature"
 
-#: src/components/level-display.tsx:70
+#: src/footwell/footwell.tsx:144
+msgid "TILT PHONE ▸ RUDDER"
+msgstr "TILT PHONE ▸ RUDDER"
+
+#: src/components/level-display.tsx:68
 msgid "Use a smaller portrait display"
 msgstr "Use a smaller portrait display"
 
-#: src/components/level-reference-plate.tsx:90
+#: src/components/level-reference-plate.tsx:49
 msgid "Use the default zero"
 msgstr "Use the default zero"
 
-#: src/components/level-display.tsx:67
+#: src/components/level-display.tsx:65
 msgid "Waiting for motion data"
 msgstr "Waiting for motion data"
 
-#: src/components/level-reference-plate.tsx:132
+#: src/components/level-reference-plate.tsx:91
 msgid "ZERO stores current attitude as reference. Hold M to save it to a slot."
 msgstr "ZERO stores current attitude as reference. Hold M to save it to a slot."

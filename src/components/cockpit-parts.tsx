@@ -67,7 +67,9 @@ function Screw({ angle, style }: { angle: number; style: ViewProps['style'] }) {
 }
 
 /** Keeps the plate decoration out of the interaction and accessibility trees. */
-export function Plate({ children, style, ...props }: ViewProps) {
+export function Plate({ children, style, screwAngles, ...props }: ViewProps & {
+  screwAngles?: readonly [number | null, number | null, number | null, number | null];
+}): React.JSX.Element {
   return (
     <View {...props} style={[styles.plate, style]}>
       <MetalSurface colors={plateColors} radius={10} />
@@ -77,9 +79,10 @@ export function Plate({ children, style, ...props }: ViewProps) {
         pointerEvents="none"
         style={StyleSheet.absoluteFill}
       >
-        {screwPositions.map(({ angle, ...position }) => (
-          <Screw key={angle} angle={angle} style={position} />
-        ))}
+        {screwPositions.map(({ angle, ...position }, index) => {
+          const rotation = screwAngles ? screwAngles[index] : angle;
+          return rotation === null ? null : <Screw key={angle} angle={rotation} style={position} />;
+        })}
       </View>
       {children}
     </View>

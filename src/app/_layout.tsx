@@ -7,6 +7,7 @@ import { getLocales } from 'expo-localization';
 import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { selectDashboardLocale } from '../i18n/dashboard-locale';
 import { messages as english } from '../locales/en/messages';
@@ -37,9 +38,9 @@ export default function RootLayout(): React.JSX.Element {
     <I18nProvider i18n={i18n}>
       <StatusBar style="light" />
       <ThemeProvider value={navigationTheme}>
-        <View className="flex-1 bg-dashboard">
+        <GestureHandlerRootView style={{ flex: 1, backgroundColor: navigationTheme.colors.background }}>
           <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
-        </View>
+        </GestureHandlerRootView>
       </ThemeProvider>
     </I18nProvider>
   );

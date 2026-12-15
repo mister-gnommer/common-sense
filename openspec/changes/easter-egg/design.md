@@ -37,6 +37,13 @@ The home route renders a safe-area `ScrollView` with a localized footer. `Instru
 
 Footwell state is local to the mounted home screen. Existing installations need no storage migration. A rollback removes the reveal while keeping saved Level data.
 
+## Verification
+
+- Expo SDK 58.1.2's bundled dependency manifest matches the pinned Gesture Handler, Reanimated, Worklets, and Haptics versions. Expo's live compatibility check reports updates for the existing Expo and Expo Router pins.
+- The gesture boundary and interruption tests, roll direction and clamping tests, and controlled Level sensor stall test passed. Lint, typecheck, Lingui sync and Polish coverage, and OpenSpec validation passed. Expo exported production JavaScript and bundled assets for Android and iOS.
+- Visual verification is pending on compact and reference-size phones. Compare the quarter-height peek and the static footwell with the handoff previews. The implementation uses the shipped dashboard in the peek and a compact lower-right plate with only `HOM`.
+- Android Maestro could not start because ADB found no device or emulator. Access to a signed iPhone build and device remains unconfirmed. Phone checks remain open for development installs, system gestures, reveal and return, scroll and `M2` preservation, haptics, screen readers in both locales, live roll and the unavailable fixture, Reduce Motion, offline cold launches, and the README and review instructions.
+
 ## Release Notes
 
 Document the non-obvious footer gesture in the public README. Use the draft below in TestFlight App Review information for an external beta or in Notes for Review for an App Store submission. [TestFlight test information](https://developer.apple.com/help/app-store-connect/test-a-beta-version/provide-test-information/) · [App Review Guidelines, sections 2.3.1 and 2.5.19](https://developer.apple.com/app-store/review/guidelines/)

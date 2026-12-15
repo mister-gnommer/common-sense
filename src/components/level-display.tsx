@@ -19,14 +19,12 @@ import { LevelReferencePlate } from './level-reference-plate';
 
 const controlColors = ['#3c4146', '#24282b'];
 
-/** Applies the shared reference while keeping the unadjusted sample available to ZERO. */
-function useCalibratedLevel(): ReturnType<typeof useLevelReading> & { reference: Reference } {
-  const { state, currentReading } = useLevelReading();
+/** Applies the shared reference to a reading for display. */
+function useCalibratedLevel(state: LevelState): { state: LevelState; reference: Reference } {
   const calibration = useStore(calibrationStore, (store) => store.calibration);
   return {
     state: state.status === 'live' ? { ...state, reading: relativeTilt(state.reading, calibration) } : state,
     reference: calibration.active,
-    currentReading,
   };
 }
 
@@ -129,11 +127,12 @@ function LevelStatus({
 }
 
 /** Arranges the dashboard readouts and the three gauges in one instrument plate. */
-function DashboardReadings({ reading, roll, pitch, reference }: {
+function DashboardReadings({ reading, roll, pitch, reference, sweepPaused }: {
   reading: Tilt;
   roll: string;
   pitch: string;
   reference: Reference;
+  sweepPaused: boolean;
 }): React.JSX.Element {
   return (
     <Glass className="flex-row gap-3 p-2.5">
@@ -153,15 +152,15 @@ function DashboardReadings({ reading, roll, pitch, reference }: {
       </View>
       <LevelVial degrees={reading.pitch} vertical />
       <View className="w-[41%] max-w-[125px] self-center">
-        <LevelScope reading={reading} />
+        <LevelScope reading={reading} paused={sweepPaused} />
       </View>
     </Glass>
   );
 }
 
 /** Makes the whole dashboard tile a button with the current reading or status. */
-export function LevelPanel(): React.JSX.Element {
-  const { state, reference } = useCalibratedLevel();
+export function LevelPanel({ level, sweepPaused }: { level: LevelState; sweepPaused: boolean }): React.JSX.Element {
+  const { state, reference } = useCalibratedLevel(level);
   const router = useRouter();
   const { i18n, t } = useLingui();
   const name = i18n._(instrumentNames.LVL);
@@ -189,7 +188,7 @@ export function LevelPanel(): React.JSX.Element {
           </Text>
         </View>
         {state.status === 'live' ? (
-          <DashboardReadings reading={state.reading} roll={roll} pitch={pitch} reference={reference} />
+          <DashboardReadings reading={state.reading} roll={roll} pitch={pitch} reference={reference} sweepPaused={sweepPaused} />
         ) : (
           <Glass className="flex-1">
             <LevelStatus status={state.status} label={status} testID="level-dashboard-motion-status" />
@@ -256,7 +255,8 @@ function DetailReadings({ reading }: { reading: Tilt }) {
 
 /** Presents live tilt details and provides a return path for both navigation and direct entry. */
 export function LevelDetail(): React.JSX.Element {
-  const { state, currentReading, reference } = useCalibratedLevel();
+  const { state: level, currentReading } = useLevelReading();
+  const { state, reference } = useCalibratedLevel(level);
   const router = useRouter();
   const { i18n, t } = useLingui();
   const status = useMotionStatus(state);

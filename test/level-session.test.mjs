@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { rudderBias } from '../src/footwell/motion.ts';
 import { startFocusedLevelSession, startLevelSession } from '../src/level/session.ts';
 
 const FLAT = { x: 0, y: 0, z: 1 };
@@ -82,8 +83,10 @@ test('missing samples expire and fresh readings recover without the stale filter
   await Promise.resolve();
   session.expire();
   session.emit({ x: 1, y: 0, z: 0 });
+  assert.equal(rudderBias(session.states.at(-1)), 1);
   session.emit({ x: 0, y: 0, z: NaN });
   session.expire();
+  assert.equal(rudderBias(session.states.at(-1)), 0);
   session.emit(FLAT);
   assert.deepEqual(session.statuses(), ['waiting', 'unavailable', 'live', 'unavailable', 'live']);
   assert.equal(session.states.at(-1).reading.roll, 0);
