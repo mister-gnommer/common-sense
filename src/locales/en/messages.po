@@ -146,7 +146,7 @@ msgstr "NO STEP"
 msgid "Not installed"
 msgstr "Not installed"
 
-#: src/dashboard/dashboard.tsx:132
+#: src/dashboard/dashboard.tsx:133
 msgid "OFFLINE · AD-FREE · OPEN SOURCE"
 msgstr "OFFLINE · AD-FREE · OPEN SOURCE"
 
@@ -178,7 +178,7 @@ msgstr "Roll: {rollValue} degrees"
 msgid "Save active reference"
 msgstr "Save active reference"
 
-#: src/dashboard/dashboard.tsx:119
+#: src/dashboard/dashboard.tsx:120
 msgid "SENSOR PANEL · v0.1"
 msgstr "SENSOR PANEL · v0.1"
 

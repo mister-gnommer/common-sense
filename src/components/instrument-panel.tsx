@@ -1,14 +1,21 @@
-import type { ComponentType } from 'react';
-
 import type { InstrumentCode } from '../dashboard/instruments';
+import type { LevelState } from '../level/session';
 import { ComingSoonPanel } from './coming-soon-panel';
+import { LevelPanel } from './level-display';
 import { SpeedPanel } from './speed-panel';
 
-const livePanels: Partial<Record<InstrumentCode, ComponentType<{ paused: boolean }>>> = { SPD: SpeedPanel };
+type InstrumentPanelProps =
+  | { code: 'LVL'; level: LevelState; sweepPaused: boolean }
+  | { code: Exclude<InstrumentCode, 'LVL'>; paused: boolean };
 
 /** Keeps the dashboard slot stable as individual instruments ship. */
-export function InstrumentPanel({ code, paused }: { code: InstrumentCode; paused: boolean }): React.JSX.Element {
-  const LivePanel = livePanels[code];
-
-  return LivePanel ? <LivePanel paused={paused} /> : <ComingSoonPanel code={code} />;
+export function InstrumentPanel(props: InstrumentPanelProps): React.JSX.Element {
+  switch (props.code) {
+    case 'LVL':
+      return <LevelPanel level={props.level} sweepPaused={props.sweepPaused} />;
+    case 'SPD':
+      return <SpeedPanel paused={props.paused} />;
+    default:
+      return <ComingSoonPanel code={props.code} />;
+  }
 }

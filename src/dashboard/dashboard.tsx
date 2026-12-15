@@ -7,7 +7,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { InstrumentPanel } from '../components/instrument-panel';
-import { LevelPanel } from '../components/level-display';
 import { Footwell } from '../footwell/footwell';
 import { rudderBias } from '../footwell/motion';
 import { Peek } from '../footwell/peek';
@@ -15,7 +14,9 @@ import { useFootwellReveal } from '../footwell/use-footwell-reveal';
 import { useLevelReading } from '../level/use-level-reading';
 import type { InstrumentCode } from './instruments';
 
-const instrumentRows: readonly [readonly InstrumentCode[], readonly InstrumentCode[]][] = [
+type RowInstrumentCode = Exclude<InstrumentCode, 'LVL'>;
+
+const instrumentRows: readonly [readonly RowInstrumentCode[], readonly RowInstrumentCode[]][] = [
   [['SPD'], ['ACC']],
   [['LGT', 'BAR'], ['GRV']],
   [['MAG', 'NFC'], ['TMP']],
@@ -119,7 +120,7 @@ export function Dashboard(): React.JSX.Element {
                     {t`SENSOR PANEL · v0.1`}
                   </Text>
                 </View>
-                <LevelPanel level={level} sweepPaused={open || reveal.reduceMotion} />
+                <InstrumentPanel code="LVL" level={level} sweepPaused={open || reveal.reduceMotion} />
                 <InstrumentRows paused={open} />
                 <GestureDetector gesture={reveal.footerPan}>
                   <View className="pb-3" onLayout={({ nativeEvent }) => reveal.footer.set(nativeEvent.layout.height)}>

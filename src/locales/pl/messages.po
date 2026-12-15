@@ -146,7 +146,7 @@ msgstr "NIE STAWAC"
 msgid "Not installed"
 msgstr "Nie zamontowano"
 
-#: src/dashboard/dashboard.tsx:132
+#: src/dashboard/dashboard.tsx:133
 msgid "OFFLINE · AD-FREE · OPEN SOURCE"
 msgstr "OFFLINE · BEZ REKLAM · OTWARTY KOD"
 
@@ -178,7 +178,7 @@ msgstr "Przechylenie boczne: {rollValue} stopni"
 msgid "Save active reference"
 msgstr "Zapisz aktywne odniesienie"
 
-#: src/dashboard/dashboard.tsx:119
+#: src/dashboard/dashboard.tsx:120
 msgid "SENSOR PANEL · v0.1"
 msgstr "PANEL CZUJNIKOW · v0.1"
 

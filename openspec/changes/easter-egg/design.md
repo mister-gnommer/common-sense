@@ -2,7 +2,7 @@
 
 ## Context
 
-The home route renders a safe-area `ScrollView` with a localized footer. `InstrumentPanel` registers only `LVL` as live. `LevelPanel` and `LevelDetail` each use a route-focused accelerometer session whose filtered readings are adjusted for display using the saved reference. `Plate`, `MetalSurface`, and `Stencil` are shared. The Korry-style key is private to the Level reference plate.
+The home route renders a safe-area `ScrollView` with a localized footer. `InstrumentPanel` renders the live `LVL` and `SPD` panels and the placeholders for upcoming instruments. Level readings use a route-focused accelerometer session and are adjusted for display using the saved reference. `Plate`, `MetalSurface`, and `Stencil` are shared. The Korry-style key is private to the Level reference plate.
 
 ## Goals / Non-Goals
 
