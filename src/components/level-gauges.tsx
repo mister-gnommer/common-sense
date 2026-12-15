@@ -33,7 +33,7 @@ const readingColor = '#5df08a';
 const referenceColor = '#4fd1e8';
 
 /** Runs the decorative sweep only on the focused, foreground screen. */
-const ScopeSweep = memo(function ScopeSweep({ art }: { art: typeof miniScope }) {
+const ScopeSweep = memo(function ScopeSweep({ art, paused }: { art: typeof miniScope; paused: boolean }) {
   const [rotation] = useState(() => new Animated.Value(0));
   const [reduceMotion, setReduceMotion] = useState(true);
 
@@ -58,7 +58,7 @@ const ScopeSweep = memo(function ScopeSweep({ art }: { art: typeof miniScope }) 
 
   useFocusEffect(
     useCallback(() => {
-      if (reduceMotion) {
+      if (reduceMotion || paused) {
         return;
       }
       const animation = Animated.loop(
@@ -91,7 +91,7 @@ const ScopeSweep = memo(function ScopeSweep({ art }: { art: typeof miniScope }) 
         animation.stop();
         animation.reset();
       };
-    }, [reduceMotion, rotation]),
+    }, [paused, reduceMotion, rotation]),
   );
 
   const angle = rotation.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] });
@@ -106,7 +106,11 @@ const ScopeSweep = memo(function ScopeSweep({ art }: { art: typeof miniScope }) 
 });
 
 /** Positions the live marker on the two handoff scopes using the shared tilt scale. */
-export function LevelScope({ reading, large = false }: { reading: Tilt; large?: boolean }) {
+export function LevelScope({ reading, large = false, paused = false }: {
+  reading: Tilt;
+  large?: boolean;
+  paused?: boolean;
+}): React.JSX.Element {
   const art = large ? detailScope : miniScope;
   const graduations = scopeGraduations(art.radius);
   const point = scopeOffset(reading);
@@ -135,7 +139,7 @@ export function LevelScope({ reading, large = false }: { reading: Tilt; large?: 
           <Path d={art.ticks} strokeOpacity={0.8} strokeWidth={large ? 1.4 : 1} />
         </G>
       </Svg>
-      <ScopeSweep art={art} />
+      <ScopeSweep art={art} paused={paused} />
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         <Svg width="100%" height="100%" viewBox={art.box}>
           {large ? (

@@ -50,9 +50,13 @@ const speedClock = {
 const fixture = __DEV__ ? createSpeedFixture(process.env.EXPO_PUBLIC_SPEED_FIXTURE) : null;
 const speedSession = createSpeedSession(fixture ?? deviceLocation, speedClock);
 
-/** Keeps the process-owned Speed session attached only to an active dashboard. */
-export function useSpeedReading(): { state: SpeedState; requestAccess: () => void } {
+/** Keeps the process-owned Speed session attached only to a visible, active dashboard. */
+export function useSpeedReading(paused: boolean): { state: SpeedState; requestAccess: () => void } {
   const [state, setState] = useState<SpeedState>(speedWaiting);
-  useFocusEffect(useCallback(() => observeFocusedSpeed(speedSession, AppState, setState, Platform.OS), []));
+  useFocusEffect(useCallback(() => {
+    if (!paused) {
+      return observeFocusedSpeed(speedSession, AppState, setState, Platform.OS);
+    }
+  }, [paused]));
   return { state, requestAccess: speedSession.requestAccess };
 }

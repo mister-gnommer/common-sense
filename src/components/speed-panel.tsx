@@ -118,8 +118,8 @@ function useSpeedLabels(state: SpeedState): { statusLabel: string; accessibility
 }
 
 /** Keeps the permission action separate from the read-only gauge in the accessibility tree. */
-export function SpeedPanel(): React.JSX.Element {
-  const { state, requestAccess } = useSpeedReading();
+export function SpeedPanel({ paused }: { paused: boolean }): React.JSX.Element {
+  const { state, requestAccess } = useSpeedReading(paused);
   const { t } = useLingui();
   const { statusLabel, accessibilityLabel: label } = useSpeedLabels(state);
   const needsPermission = state.status === 'permission';
