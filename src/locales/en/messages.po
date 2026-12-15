@@ -11,11 +11,20 @@ msgstr ""
 msgid "{instrumentName}, coming soon"
 msgstr "{instrumentName}, coming soon"
 
-#: src/components/level-display.tsx:173
+#: src/components/speed-panel.tsx:162
+msgid "{label}. {action}"
+msgstr "{label}. {action}"
+
+#: src/components/level-display.tsx:142
+#: src/components/speed-panel.tsx:100
 msgid "{name}, {status}"
 msgstr "{name}, {status}"
 
-#: src/components/level-display.tsx:172
+#: src/components/speed-panel.tsx:107
+msgid "{name}, {status}. Current speed: {currentText} kilometres per hour. Maximum: {maximumText} kilometres per hour. Average: {averageText} kilometres per hour."
+msgstr "{name}, {status}. Current speed: {currentText} kilometres per hour. Maximum: {maximumText} kilometres per hour. Average: {averageText} kilometres per hour."
+
+#: src/components/level-display.tsx:141
 msgid "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees. Active reference {reference}."
 msgstr "{name}, {status}. Roll: {roll} degrees. Pitch: {pitch} degrees. Active reference {reference}."
 
@@ -27,11 +36,11 @@ msgstr "Acceleration"
 msgid "ACCESS PANEL 12A"
 msgstr "ACCESS PANEL 12A"
 
-#: src/components/level-display.tsx:37
+#: src/components/level-display.tsx:36
 msgid "Active reference {reference}"
 msgstr "Active reference {reference}"
 
-#: src/components/level-display.tsx:272
+#: src/components/level-display.tsx:241
 msgid "Back to dashboard"
 msgstr "Back to dashboard"
 
@@ -55,13 +64,21 @@ msgstr "Cockpit footwell"
 msgid "Could not update the calibration."
 msgstr "Could not update the calibration."
 
-#: src/components/level-display.tsx:297
+#: src/components/level-display.tsx:266
 msgid "Degrees"
 msgstr "Degrees"
 
 #: src/footwell/peek.tsx:50
 msgid "DO NOT OPEN"
 msgstr "DO NOT OPEN"
+
+#: src/components/speed-panel.tsx:126
+msgid "Enable location"
+msgstr "Enable location"
+
+#: src/components/speed-panel.tsx:110
+msgid "Fix accuracy: plus or minus {accuracyText} metres."
+msgstr "Fix accuracy: plus or minus {accuracyText} metres."
 
 #: src/footwell/footwell.tsx:149
 msgid "FWD FOOTWELL"
@@ -71,7 +88,7 @@ msgstr "FWD FOOTWELL"
 msgid "Gravity"
 msgstr "Gravity"
 
-#: src/components/level-display.tsx:56
+#: src/components/level-display.tsx:55
 msgid "Inclination: {tiltValue} degrees"
 msgstr "Inclination: {tiltValue} degrees"
 
@@ -83,9 +100,14 @@ msgstr "Level"
 msgid "Light"
 msgstr "Light"
 
-#: src/components/level-display.tsx:72
+#: src/components/level-display.tsx:71
+#: src/components/speed-panel.tsx:89
 msgid "Live"
 msgstr "Live"
+
+#: src/components/speed-panel.tsx:93
+msgid "Location is off"
+msgstr "Location is off"
 
 #: src/dashboard/instruments.ts:10
 msgid "Magnetic"
@@ -99,7 +121,7 @@ msgstr "Memory {slot} is empty"
 msgid "Memory {slot}. Roll: {roll} degrees. Pitch: {pitch} degrees."
 msgstr "Memory {slot}. Roll: {roll} degrees. Pitch: {pitch} degrees."
 
-#: src/components/level-display.tsx:70
+#: src/components/level-display.tsx:69
 msgid "Motion data unavailable"
 msgstr "Motion data unavailable"
 
@@ -107,7 +129,12 @@ msgstr "Motion data unavailable"
 msgid "NFC"
 msgstr "NFC"
 
-#: src/components/level-display.tsx:70
+#: src/components/speed-panel.tsx:83
+msgid "No permission"
+msgstr "No permission"
+
+#: src/components/level-display.tsx:69
+#: src/components/speed-panel.tsx:95
 msgid "No sensor"
 msgstr "No sensor"
 
@@ -123,11 +150,15 @@ msgstr "Not installed"
 msgid "OFFLINE · AD-FREE · OPEN SOURCE"
 msgstr "OFFLINE · AD-FREE · OPEN SOURCE"
 
+#: src/components/speed-panel.tsx:131
+msgid "Open app settings"
+msgstr "Open app settings"
+
 #: src/footwell/footwell.tsx:150
 msgid "PANEL 12A · OPEN"
 msgstr "PANEL 12A · OPEN"
 
-#: src/components/level-display.tsx:55
+#: src/components/level-display.tsx:54
 msgid "Pitch: {pitchValue} degrees"
 msgstr "Pitch: {pitchValue} degrees"
 
@@ -135,7 +166,11 @@ msgstr "Pitch: {pitchValue} degrees"
 msgid "Recall saved reference"
 msgstr "Recall saved reference"
 
-#: src/components/level-display.tsx:54
+#: src/components/speed-panel.tsx:129
+msgid "Retry location permission"
+msgstr "Retry location permission"
+
+#: src/components/level-display.tsx:53
 msgid "Roll: {rollValue} degrees"
 msgstr "Roll: {rollValue} degrees"
 
@@ -155,11 +190,24 @@ msgstr "Set current tilt as zero"
 msgid "Soon"
 msgstr "Soon"
 
+#: src/components/speed-panel.tsx:79
 #: src/dashboard/instruments.ts:5
 msgid "Speed"
 msgstr "Speed"
 
-#: src/components/level-display.tsx:187
+#: src/components/speed-panel.tsx:115
+msgid "Speed decreasing."
+msgstr "Speed decreasing."
+
+#: src/components/speed-panel.tsx:113
+msgid "Speed increasing."
+msgstr "Speed increasing."
+
+#: src/components/speed-panel.tsx:95
+msgid "Speed unavailable"
+msgstr "Speed unavailable"
+
+#: src/components/level-display.tsx:156
 msgid "TAP ▸ ZERO · MEM"
 msgstr "TAP ▸ ZERO · MEM"
 
@@ -175,7 +223,7 @@ msgstr "Temperature"
 msgid "TILT PHONE ▸ RUDDER"
 msgstr "TILT PHONE ▸ RUDDER"
 
-#: src/components/level-display.tsx:68
+#: src/components/level-display.tsx:67
 msgid "Use a smaller portrait display"
 msgstr "Use a smaller portrait display"
 
@@ -183,7 +231,11 @@ msgstr "Use a smaller portrait display"
 msgid "Use the default zero"
 msgstr "Use the default zero"
 
-#: src/components/level-display.tsx:65
+#: src/components/speed-panel.tsx:86
+msgid "Waiting for a speed fix"
+msgstr "Waiting for a speed fix"
+
+#: src/components/level-display.tsx:64
 msgid "Waiting for motion data"
 msgstr "Waiting for motion data"
 

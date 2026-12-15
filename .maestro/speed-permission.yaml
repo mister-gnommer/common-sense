@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+---
+- stopApp
+- openLink: ${DASHBOARD_URL}
+- extendedWaitUntil:
+    visible:
+      id: speed-permission
+      text: '(Speed, No permission[.] Enable location|Predkosc, Brak uprawnien[.] Zezwol na lokalizacje)'
+    timeout: 45000
+- assertVisible:
+    id: level-panel
+- tapOn:
+    id: speed-permission
+- assertVisible:
+    id: speed-panel
+    text: '(Speed, Waiting for a speed fix|Predkosc, Oczekiwanie na sygnal)'
+- tapOn:
+    id: speed-panel
+- assertVisible:
+    id: speed-panel
+    text: '(Speed, Waiting for a speed fix|Predkosc, Oczekiwanie na sygnal)'
+- assertNotVisible:
+    id: speed-permission
+- assertVisible:
+    id: level-panel

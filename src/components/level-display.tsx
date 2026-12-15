@@ -1,9 +1,8 @@
 import { useLingui } from '@lingui/react/macro';
 import { useRouter } from 'expo-router';
-import { useId } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Defs, Path, Pattern, Rect } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 import { useStore } from 'zustand';
 
 import { instrumentNames } from '../dashboard/instruments';
@@ -13,7 +12,7 @@ import { formatAngle } from '../level/presentation';
 import type { LevelState } from '../level/session';
 import type { Tilt } from '../level/tilt';
 import { useLevelReading } from '../level/use-level-reading';
-import { Glass, MetalSurface, Plate, Stencil } from './cockpit-parts';
+import { Glass, InopPlacard, MetalSurface, Plate, Stencil } from './cockpit-parts';
 import { LevelScope, LevelVial } from './level-gauges';
 import { LevelReferencePlate } from './level-reference-plate';
 
@@ -83,40 +82,10 @@ function LevelStatus({
   label: string;
   testID: string;
 }) {
-  const stripe = useId().replace(/:/g, '');
-
   return (
     <View className="min-h-[125px] flex-1 items-center justify-center p-3">
       {status === 'unavailable' ? (
-        <>
-          <View
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            pointerEvents="none"
-            style={StyleSheet.absoluteFill}
-          >
-            <Svg width="100%" height="100%">
-              <Defs>
-                <Pattern id={stripe} width={12} height={12} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <Rect width={6} height={12} fill="#15191b" />
-                </Pattern>
-              </Defs>
-              <Rect width="100%" height="100%" fill={`url(#${stripe})`} />
-            </Svg>
-          </View>
-          <View className="-rotate-[4deg] items-center gap-1 rounded-[2px] bg-level-placard px-3.5 py-1.5">
-            <Text
-              accessibilityElementsHidden
-              importantForAccessibility="no"
-              className="font-display text-base tracking-[3.2px] text-level-placard-ink"
-            >
-              INOP
-            </Text>
-            <Text accessibilityLiveRegion="polite" testID={testID} className="text-center font-instrument text-[9px] uppercase tracking-[1px] text-level-placard-ink">
-              {label}
-            </Text>
-          </View>
-        </>
+        <InopPlacard label={label} testID={testID} />
       ) : (
         <Text accessibilityLiveRegion="polite" testID={testID} className="rounded-sm border border-level-reference px-3 py-1.5 text-center font-instrument text-[10px] uppercase tracking-[1px] text-level-reference">
           {label}

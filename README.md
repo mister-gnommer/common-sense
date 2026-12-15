@@ -20,10 +20,7 @@ Use your phone as a spirit level, only better. Tap panel to access additional fe
 
 ### speed
 
-> [!NOTE]
-> Coming soon
-
-Use GPS/GLONASS to check your current speed.
+Tap `Enable location` on `SPD` to grant access. The dashboard shows live speed in km/h, a trend arrow, fix accuracy in metres, and the maximum and average for the current app run. The gauge works offline whenever your phone can get a usable location fix.
 
 ### level
 

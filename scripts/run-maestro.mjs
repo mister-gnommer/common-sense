@@ -15,9 +15,11 @@ const appId = appConfig.expo.android.package;
 const scheme = appConfig.expo.scheme;
 const testRun = randomUUID();
 const fixtures = [
-  { fixture: 'live', flows: ['level-live', 'level-direct', 'level-calibration'] },
+  { fixture: 'live', speed: 'live', flows: ['level-live', 'level-direct', 'level-calibration', 'speed-live'] },
   { fixture: 'waiting', flows: ['level-status'], status: '(Waiting for motion data|Oczekiwanie na dane o ruchu)' },
   { fixture: 'unavailable', flows: ['level-status'], status: '(Motion data unavailable|Brak danych o ruchu)' },
+  { fixture: 'live', speed: 'waiting', flows: ['speed-permission'] },
+  { fixture: 'live', speed: 'unavailable', flows: ['speed-unavailable'] },
 ];
 const results = new Map();
 const interrupt = new AbortController();
@@ -98,7 +100,7 @@ function maestroCases(reportPath) {
   return cases;
 }
 
-async function runFixture(device, { fixture, flows, status }, runLogs) {
+async function runFixture(device, { fixture, speed = 'waiting', flows, status }, runLogs) {
   const logs = mkdtempSync(join(runLogs, `${flows[0]}-${fixture}-`));
   const started = performance.now();
   const port = await findPort();
@@ -114,6 +116,7 @@ async function runFixture(device, { fixture, flows, status }, runLogs) {
       CI: '1',
       EXPO_PUBLIC_LEVEL_FIXTURE: fixture,
       EXPO_PUBLIC_LEVEL_TEST_RUN: testRun,
+      EXPO_PUBLIC_SPEED_FIXTURE: speed,
     });
     await waitForMetro(metro.child, port);
     ready = performance.now();
@@ -148,7 +151,7 @@ async function runFixture(device, { fixture, flows, status }, runLogs) {
     const cases = maestroCases(report);
     let passed = 0;
     for (const flow of flows) {
-      const label = `${flow} (${fixture})`;
+      const label = `${flow} (${flow.startsWith('speed-') ? speed : fixture})`;
       const test = cases.get(flow);
       if (test?.status === 'SUCCESS') {
         passed += 1;
@@ -211,9 +214,9 @@ try {
     process.exitCode = interrupt.signal.reason;
   }
   console.log(`\nMaestro summary (${seconds(performance.now() - suiteStarted)})`);
-  for (const { fixture, flows } of fixtures) {
+  for (const { fixture, speed, flows } of fixtures) {
     for (const flow of flows) {
-      const label = `${flow} (${fixture})`;
+      const label = `${flow} (${flow.startsWith('speed-') ? speed : fixture})`;
       const { outcome = 'NOT RUN', time } = results.get(label) ?? {};
       const duration = time ? `  ${seconds(Number(time) * 1000)}` : '';
       console.log(`  ${outcome.padEnd(8)} ${label}${duration}`);

@@ -6,7 +6,7 @@ import Animated, { useSharedValue } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { ComingSoonPanel } from '../components/coming-soon-panel';
+import { InstrumentPanel } from '../components/instrument-panel';
 import { LevelPanel } from '../components/level-display';
 import { Footwell } from '../footwell/footwell';
 import { rudderBias } from '../footwell/motion';
@@ -21,15 +21,15 @@ const instrumentRows: readonly [readonly InstrumentCode[], readonly InstrumentCo
   [['MAG', 'NFC'], ['TMP']],
 ];
 
-/** Keeps the static panels out of the Level reading's update cycle. */
-const InstrumentRows = memo(function InstrumentRows(): React.JSX.Element {
+/** Keeps the other instruments out of the Level reading's update cycle. */
+const InstrumentRows = memo(function InstrumentRows({ paused }: { paused: boolean }): React.JSX.Element {
   return (
     <View className="flex-1 gap-2.5">
       {instrumentRows.map(([left, right]) => (
         <View key={left[0]} className="min-h-[146px] flex-1 flex-row gap-2.5">
           {[left, right].map((column) => (
             <View key={column[0]} className="min-w-0 flex-1 gap-2.5">
-              {column.map((code) => <ComingSoonPanel key={code} code={code} />)}
+              {column.map((code) => <InstrumentPanel key={code} code={code} paused={paused} />)}
             </View>
           ))}
         </View>
@@ -120,7 +120,7 @@ export function Dashboard(): React.JSX.Element {
                   </Text>
                 </View>
                 <LevelPanel level={level} sweepPaused={open || reveal.reduceMotion} />
-                <InstrumentRows />
+                <InstrumentRows paused={open} />
                 <GestureDetector gesture={reveal.footerPan}>
                   <View className="pb-3" onLayout={({ nativeEvent }) => reveal.footer.set(nativeEvent.layout.height)}>
                     <Text

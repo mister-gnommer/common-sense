@@ -42,8 +42,9 @@ Footwell state is local to the mounted home screen. Existing installations need 
 - Expo SDK 58.1.2's bundled dependency manifest matches the pinned Gesture Handler, Reanimated, Worklets, and Haptics versions. Expo's live compatibility check reports updates for the existing Expo and Expo Router pins.
 - The gesture boundary and interruption tests, roll direction and clamping tests, and controlled Level sensor stall test passed. Lint, typecheck, Lingui sync and Polish coverage, and OpenSpec validation passed. Expo exported production JavaScript and bundled assets for Android and iOS.
 - Visual verification is pending on compact and reference-size phones. Compare the quarter-height peek and the static footwell with the handoff previews. The implementation uses the shipped dashboard in the peek and a compact lower-right plate with only `HOM`.
-- A fresh Android development build installed on a Samsung Galaxy A55 running Android 17. All five existing Maestro flows passed, covering Level navigation, calibration recall after relaunch, and motion data status.
+- Before integration with Speed, a fresh Android development build installed on a Samsung Galaxy A55 running Android 17. All five Maestro flows passed, covering Level navigation, calibration recall after relaunch, and motion data status.
 - The maintainer confirmed the Easter egg opened during a manual check on Android.
+- Current `main` adds live Speed to the dashboard. Speed pauses while the footwell fully covers the dashboard and resumes when the dashboard reappears. The merged build needs a device run of the expanded Maestro suite.
 - Access to a signed iPhone build and device remains unconfirmed. Phone checks remain open for iOS development installation, system gestures, reveal and return, scroll and `M2` preservation, haptics, screen readers in both locales, live roll and the unavailable fixture, Reduce Motion, offline cold launches, and the README and review instructions.
 
 ## Release Notes
